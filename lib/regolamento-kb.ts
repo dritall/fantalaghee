@@ -474,9 +474,22 @@ export const KB: VoceKB[] = [
         sezione: 'coppe',
         domanda: 'Come si trasformano i punti in gol nelle coppe?',
         risposta:
-            'Sotto 66 punti **0 gol** · 66–70 **1 gol** · 70.5–74 **2 gol** · 74.5–78 **3 gol** · 78.5–82 **4 gol**, e così via **ogni 4 punti**.',
+            'Sotto 66 punti **0 gol** · 66–70 **1 gol** · 70.5–74 **2 gol** · 74.5–78 **3 gol** · 78.5–82 **4 gol** · 82.5–86 **5 gol** · 86.5–90 **6 gol**, e così via **+1 gol ogni 4 punti**. ' +
+            '(Verificato su tutte le partite di coppa giocate: il PDF salta la fascia 82.5–86 e dà 5 gol a 86.5–90, ma Fantaclub ne assegna 6.)',
         chiavi: ['soglie gol', 'punti in gol', 'quanti gol', 'gol si fanno', 'gol con', 'conversione gol', '66', 'tabella gol', 'come si segna', 'trasformano'],
         inEvidenza: true,
+    },
+    {
+        id: 'incroci-tabellone',
+        sezione: 'coppe',
+        domanda: 'Come si formano gli accoppiamenti dei tabelloni?',
+        risposta:
+            '**Teste di serie 1–20** per coppa: prima il piazzamento nel girone, poi i punti nel girone, poi i fantapunti.\n' +
+            '**Preliminare**: 13ª–20ª, 14ª–19ª, 15ª–18ª, 16ª–17ª.\n' +
+            '**Ottavi** a tabellone fisso: 1–16, 8–9, 5–12, 4–13 nella parte alta; 3–14, 6–11, 7–10, 2–15 in quella bassa (13–16 sono le vincenti del preliminare).\n' +
+            'Due squadre dello **stesso girone** non si incrociano finché si può evitare: si scambia la peggio piazzata con quella della partita accanto.\n' +
+            '**Andata** in casa della peggio piazzata, **ritorno** in casa della testa di serie. Il tabellone "se finisse oggi" è nella pagina Coppe.',
+        chiavi: ['accoppiamenti', 'incroci', 'chi incontro', 'teste di serie', 'tabellone', 'contro chi gioco', 'sorteggio', 'ottavi contro'],
     },
     {
         id: 'formazione-coppe',

@@ -5,13 +5,13 @@ import { NavGrid } from "@/components/ui/NavTile";
 import { SeasonBanner } from "@/components/ui/SeasonBanner";
 import { SeasonLink } from "@/components/ui/SeasonLink";
 import { FasciaScorre } from "@/components/ui/FasciaScorre";
-import { Tabellone } from "@/components/layout/Tabellone";
+import { IlPunto } from "@/components/ui/IlPunto";
 import { getLatestArticle } from "@/lib/articles";
 
 /**
  * Componente server: l'ultimo articolo si legge da disco al render, niente
- * fetch client verso la propria API (che restava comunque necessaria per
- * fascia numeri, tabellone ed elenco Gazzetta, tutti componenti client).
+ * fetch client verso la propria API (che resta necessaria per fascia,
+ * il punto ed elenco Gazzetta, tutti componenti client).
  */
 export default function Home() {
   const latestArticle = getLatestArticle();
@@ -85,6 +85,17 @@ export default function Home() {
           </section>
         )}
 
+        {/* ================= IL PUNTO =================
+            Subito dopo la Gazzetta: chi ha vinto la giornata, chi comanda,
+            record, cucchiaio e coppe. Prima stava in fondo, sotto le tessere. */}
+        <section aria-label="Il punto sulla lega" data-rivela>
+          <div className="flex items-center gap-3 mb-4">
+            <span className="timbro bg-[color:var(--lario)] text-[color:var(--su-colore)]">Il punto</span>
+            <span className="h-[2px] flex-1 bg-[color:var(--filo)]" />
+          </div>
+          <IlPunto />
+        </section>
+
         {/* ================= NAVIGAZIONE ================= */}
         <section aria-label="Sezioni del sito" className="pt-2" data-rivela>
           <div className="flex items-center gap-3 mb-4">
@@ -92,15 +103,6 @@ export default function Home() {
             <span className="h-[2px] flex-1 bg-[color:var(--filo)]" />
           </div>
           <NavGrid />
-        </section>
-
-        {/* ================= IL PUNTO ================= */}
-        <section aria-label="Il punto sulla lega" data-rivela>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="timbro bg-[color:var(--lario)] text-[color:var(--su-colore)]">Il punto</span>
-            <span className="h-[2px] flex-1 bg-[color:var(--filo)]" />
-          </div>
-          <Tabellone />
         </section>
 
         {/* ================= REGOLAMENTO ================= */}

@@ -747,7 +747,8 @@
      I punteggi sono la cosa che avete e gli altri no: vanno mostrati
      grandi, incolonnati e senza fronzoli. */
   .numerone {
-    font-family: var(--font-oswald), ui-monospace, monospace;
+    /* era var(--font-oswald), che non esiste: il layout carica Oswald come --font-condensed */
+    font-family: var(--font-condensed), ui-sans-serif, system-ui;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -839,4 +840,65 @@
       transition: none !important;
     }
   }
+}
+
+
+/* =====================================================================
+   LE COPPE, IL PUNTO, LA CLASSIFICA IN MOVIMENTO
+   Componenti: app/coppe/CoppeVivo.tsx, components/ui/IlPunto.tsx,
+   app/classifica/page.tsx. Solo token del sito; i colori misti passano da
+   color-mix sugli stessi token.
+   ===================================================================== */
+.cp-entra { animation: cp-entra 720ms var(--molla) both; animation-delay: var(--ritardo, 0ms); }
+@keyframes cp-entra { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes cp-cresce { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cp-lampo { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--lario) 40%, transparent); } }
+@keyframes cp-luccica { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes cp-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cp-accendi { 0% { transform: scale(.95); } 55% { transform: scale(1.03); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lario) 35%, transparent); } 100% { transform: none; } }
+@keyframes cp-scoppia { 0% { opacity: 0; transform: scale(.6) translateY(20px); } 60% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes cp-coriandoli { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.cp-lampo { animation: cp-lampo 1.3s ease 2; }
+.luccica { background-image: linear-gradient(110deg, var(--vermiglio) 35%, color-mix(in srgb, var(--vermiglio) 55%, white) 50%, var(--vermiglio) 65%); background-size: 220% 100%; animation: cp-luccica 3.2s linear infinite; }
+.cp-premuto { transition: transform .15s var(--pronto); } .cp-premuto:active { transform: scale(.96); }
+
+/* zone dei gironi: pieno = BYE, a righe = preliminare */
+.zona-slBye { background: var(--viola); }
+.zona-slPre { background: repeating-linear-gradient(-45deg, var(--viola) 0 3px, color-mix(in srgb, var(--viola) 35%, transparent) 3px 6px); }
+.zona-ueBye { background: var(--lario); }
+.zona-uePre { background: repeating-linear-gradient(-45deg, var(--lario) 0 3px, color-mix(in srgb, var(--lario) 35%, transparent) 3px 6px); }
+
+.forma-V { background: var(--calce); color: var(--pece); }
+.forma-N { background: var(--velo-alto); color: var(--calce); }
+.forma-P { background: color-mix(in srgb, var(--vermiglio) 16%, transparent); color: var(--vermiglio-testo); }
+
+.cp-dettaglio { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--molla); }
+.cp-dettaglio > div { overflow: hidden; }
+.cp-aperta .cp-dettaglio { grid-template-rows: 1fr; }
+
+/* tabellone ad albero */
+.cp-albero-t, .cp-albero { display: grid; grid-template-columns: repeat(5, minmax(176px, 1fr)); column-gap: 34px; min-width: 1010px; }
+.cp-albero { grid-template-rows: repeat(8, 84px); }
+.cp-cella { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.cp-cella.esce::after { content: ""; position: absolute; right: -17px; top: 50%; width: 17px; height: 2px; background: var(--filo-alto); transform-origin: left; }
+.cp-cella.entra::before { content: ""; position: absolute; left: -17px; top: 25%; bottom: 25%; width: 2px; background: var(--filo-alto); }
+.cp-cella.entra > .cp-m::before, .cp-cella.entra1 > .cp-m::before { content: ""; position: absolute; left: -18px; top: 50%; width: 18px; height: 2px; background: var(--filo-alto); }
+.cp-m { position: relative; background: var(--fondale); border: 1px solid var(--filo); border-radius: var(--ro-s); padding: 5px 8px 6px; box-shadow: 0 1px 2px rgba(11,34,51,.05), 0 8px 18px -12px rgba(11,34,51,.35); transition: box-shadow .3s, opacity .4s, filter .4s; }
+.cp-m.percorso { box-shadow: 0 0 0 2px var(--vermiglio), 0 10px 24px -12px color-mix(in srgb, var(--vermiglio) 55%, transparent); }
+.cp-albero.disegna .cp-cella { animation: cp-entra .6s var(--molla) both; }
+.cp-albero.disegna .cp-cella[data-col="2"] { animation-delay: 120ms; }
+.cp-albero.disegna .cp-cella[data-col="3"] { animation-delay: 240ms; }
+.cp-albero.disegna .cp-cella[data-col="4"] { animation-delay: 360ms; }
+.cp-albero.disegna .cp-cella[data-col="5"] { animation-delay: 480ms; }
+.cp-albero.disegna .cp-cella.esce::after { animation: cp-linea .5s var(--molla) .5s both; }
+.cp-cella.attesa .cp-m { opacity: .28; filter: grayscale(1); }
+.cp-cella.accesa .cp-m { animation: cp-accendi .7s var(--molla); }
+.cp-campione { animation: cp-scoppia .9s var(--molla) both; }
+.cp-campione::after { content: ""; position: absolute; left: 50%; top: 30%; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 -60px 0 hsl(var(--accent-yellow)), 42px -42px 0 var(--vermiglio), 60px 0 0 var(--fondale), 42px 42px 0 hsl(var(--accent-yellow)), -42px 42px 0 var(--vermiglio), -60px 0 0 var(--fondale), -42px -42px 0 hsl(var(--accent-yellow)), 0 60px 0 var(--lario);
+  animation: cp-coriandoli 1s ease-out .15s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-entra, .cp-lampo, .luccica, .cp-albero.disegna .cp-cella, .cp-albero.disegna .cp-cella.esce::after, .cp-cella.accesa .cp-m, .cp-campione, .cp-campione::after { animation: none !important; }
+  .cp-dettaglio { transition: none; }
 }

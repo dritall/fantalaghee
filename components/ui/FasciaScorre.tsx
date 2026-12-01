@@ -3,22 +3,32 @@
 /**
  * La fascia che scorre sotto la testata.
  *
- * Solo cose che servono adesso (G2): flash della settimana (record, giornata,
- * Gazzetta) + rosa/budget/squadre. Niente montepremi, quote, 🍆 in testata:
+ * Solo cose che servono adesso: flash della settimana (record, giornata,
+ * Gazzetta) e le coppe. Niente montepremi, quote, 🍆 in testata:
  * in homepage i crawler/AI overview le prendevano per verdura.
  */
 
 import { useEffect, useState } from "react";
-import { GIORNATE, SQUADRE_ISCRITTE, CURRENT_SEASON } from "@/lib/seasons";
+import { CURRENT_SEASON } from "@/lib/seasons";
+import { calcolaGironi, GIRONI, type DatiCoppe } from "@/lib/coppe";
+import gironi from "@/lib/coppe/gironi-2627.json";
 
 type Voce = { forte: string; debole: string };
 
-const BASE: Voce[] = [
-    { forte: `${SQUADRE_ISCRITTE}`, debole: "squadre al via" },
-    { forte: "24", debole: "giocatori in rosa" },
-    { forte: "600", debole: "fantamilioni di budget" },
-    { forte: `${GIORNATE}`, debole: "giornate di campionato" },
-];
+// I numeri fissi (squadre, rosa, budget, giornate) sono stati tolti il
+// 1 Dicembre 2026 su richiesta di Davide: a stagione avviata non dicono
+// niente. Restano i fatti della settimana più quelli delle coppe.
+const COPPE: Voce[] = (() => {
+    const d = gironi as unknown as DatiCoppe;
+    const g = calcolaGironi(d);
+    const pieni = Object.values(g.posizione).filter((r) => r.v === d.turniGiocati).map((r) => d.squadre[r.id].nome);
+    const voci: Voce[] = GIRONI.map((k) => ({
+        forte: `Girone ${k}`,
+        debole: `coppe · in testa ${d.squadre[g.classifiche[k][0].id].nome}`,
+    }));
+    if (pieni.length) voci.unshift({ forte: "Coppe", debole: `a punteggio pieno ${pieni.join(" e ")}` });
+    return voci;
+})();
 
 function itNum(n: string | number) {
     return String(n).replace(".", ",");
@@ -99,7 +109,7 @@ export function FasciaScorre() {
 
     const voci: Voce[] = [
         ...flash,
-        ...BASE,
+        ...COPPE,
         { forte: "Il Fantacalcio del Lario", debole: "dal 2025" },
     ];
 

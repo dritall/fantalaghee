@@ -2,11 +2,12 @@
 
 import { Suspense, useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { Loader2, AlertCircle, Trophy, CalendarDays, ChevronDown } from "lucide-react";
+import { Loader2, AlertCircle, Trophy, CalendarDays, ChevronDown, RotateCcw } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { WaitingFirstMatchday } from "@/components/ui/WaitingFirstMatchday";
 import { CURRENT_SEASON } from "@/lib/seasons";
-import { toNumber, stripDecorations } from "@/lib/numbers";
+import { toNumber, stripDecorations, formattaMigliaia } from "@/lib/numbers";
 import { punteggiDiGiornata, primoESecondo } from "@/lib/verdetto-storico";
 import { SeasonBanner } from "@/components/ui/SeasonBanner";
 import { SeasonPill } from "@/components/ui/SeasonPill";
@@ -28,7 +29,7 @@ function UltimeCinque({ scores }: { scores: number[] }) {
                         : s >= 70
                           ? "bg-[color:var(--calce)] text-[color:var(--pece)]"
                           : s < 66
-                            ? "bg-[color:var(--vermiglio)]/15 text-[color:var(--vermiglio)]"
+                            ? "bg-[color-mix(in_srgb,var(--vermiglio)_15%,transparent)] text-[color:var(--vermiglio)]"
                             : "bg-[color:var(--velo-alto)] text-[color:var(--calce)]";
                 return (
                     <span
@@ -44,6 +45,55 @@ function UltimeCinque({ scores }: { scores: number[] }) {
     );
 }
 
+/** 1052.5 → "1.052,5": deterministico, niente toLocaleString */
+function numeroIt(n: number): string {
+    const intero = Math.trunc(n);
+    const dec = Math.round(Math.abs(n - intero) * 100);
+    const parte = dec === 0 ? "" : dec % 10 === 0 ? `,${dec / 10}` : `,${String(dec).padStart(2, "0")}`;
+    return formattaMigliaia(intero) + parte;
+}
+
+/** Il totale che sale dal valore della giornata prima a quello di adesso. */
+function Conta({ da, a, via, fine }: { da: number; a: number; via: boolean; fine: string }) {
+    const [v, setV] = useState<number | null>(null);
+    useEffect(() => {
+        if (!via) {
+            setV(da);
+            return;
+        }
+        let raf = 0;
+        const t0 = performance.now();
+        const passo = (t: number) => {
+            const p = Math.min(1, (t - t0) / 1000);
+            setV(da + (a - da) * (1 - Math.pow(1 - p, 4)));
+            if (p < 1) raf = requestAnimationFrame(passo);
+            else setV(null);
+        };
+        raf = requestAnimationFrame(passo);
+        return () => cancelAnimationFrame(raf);
+    }, [da, a, via]);
+    return <>{v === null ? fine : numeroIt(Math.round(v * 2) / 2)}</>;
+}
+
+function Delta({ d }: { d: number }) {
+    if (!d) return null;
+    return (
+        <motion.span
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, delay: 0.6 }}
+            aria-label={d > 0 ? `salita di ${d}` : `scesa di ${-d}`}
+            className={cn(
+                "ml-1.5 inline-flex items-center rounded-md px-1.5 py-px align-[2px] text-[10px] font-black tabular-nums tracking-normal",
+                d > 0 ? "bg-[color-mix(in_srgb,var(--lario)_15%,transparent)] text-[color:var(--lario)]" : "bg-[color-mix(in_srgb,var(--vermiglio)_15%,transparent)] text-[color:var(--vermiglio-testo)]"
+            )}
+        >
+            {d > 0 ? "▲" : "▼"}
+            {Math.abs(d)}
+        </motion.span>
+    );
+}
+
 function ClassificaContent() {
     const searchParams = useSearchParams();
     const stagione = searchParams.get("stagione") || CURRENT_SEASON;
@@ -55,6 +105,9 @@ function ClassificaContent() {
     /** giornata scelta nel selettore; null finché non si sceglie, e allora vale l'ultima giocata */
     const [giornataScelta, setGiornataScelta] = useState<number | null>(null);
     const [mostraExtra, setMostraExtra] = useState(false);
+    /** false: la lista è ancora nell'ordine della giornata prima; poi scivola */
+    const [assestato, setAssestato] = useState(false);
+    const ridotto = useReducedMotion();
     const tabellaRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -76,6 +129,24 @@ function ClassificaContent() {
         }
         fetchData();
     }, [stagione]);
+
+    // All'apertura la classifica parte com'era prima dell'ultima giornata e
+    // scivola nell'ordine di adesso: si vede chi è salito e chi è sceso.
+    useEffect(() => {
+        if (loading || leaderboard.length === 0) return;
+        if (ridotto) {
+            setAssestato(true);
+            return;
+        }
+        setAssestato(false);
+        const t = window.setTimeout(() => setAssestato(true), 700);
+        return () => window.clearTimeout(t);
+    }, [loading, leaderboard, ridotto]);
+
+    const rivedi = () => {
+        setAssestato(false);
+        window.setTimeout(() => setAssestato(true), 700);
+    };
 
     // Scegliere una giornata sul desktop non serve a niente se la colonna resta
     // fuori schermo: la tabella ci scorre sopra da sola.
@@ -115,6 +186,19 @@ function ClassificaContent() {
     // Ultima giornata giocata: serve un punteggio vero, non una cella
     // riempita da una formula con stringa vuota o uno zero di comodo.
     const lastPlayedMatchday = matchdaysGiocate[matchdaysGiocate.length - 1] ?? matchdays[0];
+
+    // Totale e posizione prima dell'ultima giornata giocata
+    const totaleOra = (team: any) => toNumber(team.Generale) ?? 0;
+    const totalePrima = (team: any) =>
+        matchdaysGiocate.length > 1 ? totaleOra(team) - (toNumber(team[lastPlayedMatchday]) ?? 0) : totaleOra(team);
+    const ordinePrima = [...leaderboard].sort((a, b) => totalePrima(b) - totalePrima(a));
+    const posPrima = new Map<string, number>(ordinePrima.map((t, i) => [String(t.Team), i]));
+    const deltaDi = (team: any, index: number) =>
+        matchdaysGiocate.length > 1 ? (posPrima.get(String(team.Team)) ?? index) - index : 0;
+    const capolista = leaderboard.length ? totaleOra(leaderboard[0]) : 0;
+    const ultimoTot = leaderboard.length ? Math.min(...leaderboard.map(totaleOra)) : 0;
+    const ordineTotale = assestato ? leaderboard : ordinePrima;
+    const molla = { type: "spring" as const, stiffness: 140, damping: 22, mass: 0.9 };
 
     // Miglior punteggio di ogni giornata, e il secondo: dal 26/27 anche chi
     // arriva secondo nel turno prende un premio, quindi va evidenziato.
@@ -226,6 +310,16 @@ function ClassificaContent() {
                                 Media e U5
                                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", mostraExtra && "rotate-180")} />
                             </button>
+                            {matchdaysGiocate.length > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={rivedi}
+                                    className="cp-premuto inline-flex items-center gap-1.5 rounded-full border border-[color:var(--filo)] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[color:var(--fumo)] hover:border-[color:var(--lario)] hover:text-[color:var(--calce)]"
+                                >
+                                    <RotateCcw className="h-3.5 w-3.5" />
+                                    Rivedi la {lastPlayedMatchday}
+                                </button>
+                            )}
                         </div>
                         <p className="text-[color:var(--fumo)] text-[11px] hidden sm:block">
                             Evidenziati il <span className="bg-[color:var(--viola)] text-[color:var(--su-colore)] px-1.5 py-0.5 font-black">1º</span> e il <span className="bg-[color:var(--calce)] text-[color:var(--pece)] px-1.5 py-0.5 font-black">2º</span> punteggio di ogni giornata
@@ -259,11 +353,15 @@ function ClassificaContent() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        {(mobileView === "totale" ? leaderboard : giornataBoard)?.map((team, index) => {
+                        {(mobileView === "totale" ? ordineTotale : giornataBoard)?.map((team, index) => {
                             const extra = extraDi(team);
                             const value = stripDecorations(mobileView === "totale" ? team.Generale : team[colonnaGiornata]) || "-";
+                            const posVera = leaderboard.indexOf(team);
+                            const quota = Math.max(4, Math.round(((totaleOra(team) - ultimoTot + 20) / (capolista - ultimoTot + 20)) * 100));
                             return (
-                                <div
+                                <motion.div
+                                    layout={mobileView === "totale" && !ridotto ? "position" : false}
+                                    transition={molla}
                                     key={team.Team || index}
                                     className={cn(
                                         "relative flex items-center gap-3 p-3.5 rounded-[var(--ro-m)] border transition-colors",
@@ -280,17 +378,20 @@ function ClassificaContent() {
                                         className={cn(
                                             "numerone w-9 h-9 shrink-0 flex items-center justify-center text-sm rounded-[var(--ro-s)]",
                                             index === 0
-                                                ? "bg-[color:var(--vermiglio)] text-[color:var(--su-colore)]"
+                                                ? "luccica text-[color:var(--su-colore)]"
                                                 : index < 3
                                                   ? "bg-[color:var(--calce)] text-[color:var(--pece)]"
                                                   : "border border-[color:var(--filo)] text-[color:var(--fumo)]"
                                         )}
                                     >
-                                        {mobileView === "totale" ? team.rank : index + 1}
+                                        {mobileView === "totale" ? (assestato ? team.rank : index + 1) : index + 1}
                                     </span>
 
                                     <span className="flex-1 min-w-0">
-                                        <span className="stampino block text-[15px] text-[color:var(--calce)] truncate">{team.Team}</span>
+                                        <span className="stampino flex items-center text-[15px] text-[color:var(--calce)]">
+                                            <span className="truncate">{team.Team}</span>
+                                            {mobileView === "totale" && assestato && <Delta d={deltaDi(team, posVera)} />}
+                                        </span>
                                         {extra.nick ? (
                                             <span className="block truncate text-[11px] text-[color:var(--fumo)]">{extra.nick}</span>
                                         ) : null}
@@ -306,13 +407,23 @@ function ClassificaContent() {
 
                                     <span className="text-right shrink-0">
                                         <span className="numerone block text-[color:var(--lario)] text-[26px]">
-                                            {value}
+                                            {mobileView === "totale" ? (
+                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={value} />
+                                            ) : value}
                                         </span>
                                         <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-[color:var(--fumo)] mt-1.5">
                                             {mobileView === "totale" ? "Totale" : colonnaGiornata}
                                         </span>
                                     </span>
-                                </div>
+                                    {mobileView === "totale" && (
+                                        <span className="pointer-events-none absolute bottom-1.5 left-[60px] right-[96px] h-[3px] overflow-hidden rounded-full bg-[color:var(--velo)]" aria-hidden>
+                                            <span
+                                                className="block h-full origin-left rounded-full bg-[color-mix(in_srgb,var(--lario)_45%,transparent)]"
+                                                style={{ width: `${quota}%`, animation: ridotto ? undefined : "cp-cresce 1.2s var(--molla) .8s both" }}
+                                            />
+                                        </span>
+                                    )}
+                                </motion.div>
                             );
                         })}
                     </div>
@@ -361,8 +472,8 @@ function ClassificaContent() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {leaderboard?.map((team, index) => (
-                                    <tr key={index} className="group">
+                                {ordineTotale?.map((team, index) => (
+                                    <motion.tr layout={ridotto ? false : "position"} transition={molla} key={String(team.Team || index)} className="group">
                                         <td
                                             className={cn(
                                                 "sticky left-0 z-30 bg-[color:var(--pece)] p-2.5 text-center border-b border-r border-[color:var(--filo)]",
@@ -379,7 +490,7 @@ function ClassificaContent() {
                                                           : "text-[color:var(--fumo)]"
                                                 )}
                                             >
-                                                {team.rank}
+                                                {assestato ? team.rank : index + 1}
                                             </span>
                                         </td>
 
@@ -387,11 +498,12 @@ function ClassificaContent() {
                                             <span className="stampino text-[15px] text-[color:var(--calce)]/90 group-hover:text-[color:var(--calce)] transition-colors">
                                                 {team.Team}
                                             </span>
+                                            {assestato && <Delta d={deltaDi(team, leaderboard.indexOf(team))} />}
                                         </td>
 
                                         <td className="sticky left-[calc(3.5rem+190px)] z-30 bg-[color:var(--secca)] py-2.5 px-3 text-center border-b border-r border-[color:var(--filo-alto)] group-hover:bg-[color:var(--secca)]">
                                             <span className="numerone text-[color:var(--lario)] text-[22px]">
-                                                {stripDecorations(team.Generale)}
+                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={stripDecorations(team.Generale)} />
                                             </span>
                                         </td>
                                         {mostraExtra && (
@@ -432,7 +544,7 @@ function ClassificaContent() {
                                                 </td>
                                             );
                                         })}
-                                    </tr>
+                                    </motion.tr>
                                 ))}
                             </tbody>
                         </table>
