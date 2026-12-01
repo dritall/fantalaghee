@@ -52,7 +52,6 @@ cover:
       - Campione|Arrognati
       - Record|115 Il Gigante
       - Cucchiaio|OldLions 40.5
-draft: true
 ---
 # IL MUSO VINCE IL TURNO
 
