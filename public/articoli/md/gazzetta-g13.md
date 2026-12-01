@@ -38,6 +38,8 @@ cover:
       - 1. Arrognati|89.5
       - 2. Mojito FC|88
       - 3. Caniggia Vola|87.5
+      - 4. Stoke Azzo|87
+      - 5. Gli 883|87
   box2:
     title: "\U0001F4CA CLASSIFICA GENERALE"
     rows:

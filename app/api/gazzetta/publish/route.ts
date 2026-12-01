@@ -107,14 +107,44 @@ function pulisci(v: any): string | null {
     return s;
 }
 
-function costruisciBox1(dati: any) {
-    const podio = Array.isArray(dati?.podio) ? dati.podio : [];
+function numeroDaCella(v: any): number | null {
+    const s = pulisci(v);
+    if (!s) return null;
+    const m = s.replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    const n = Number(m[0]);
+    return Number.isFinite(n) ? n : null;
+}
+
+function formatPunti(n: number): string {
+    const s = n.toFixed(1);
+    return s.endsWith('.0') ? s.slice(0, -2) : s;
+}
+
+/** Top 5 della giornata dalle colonne G del foglio. Il podio del dashboard è solo 3. */
+function costruisciBox1(dati: any, giornata?: number, classifica?: any[]) {
     const rows: string[] = [];
-    podio.forEach((p: any) => {
-        const squadra = pulisci(p?.squadra);
-        const punteggio = pulisci(p?.punteggio);
-        if (squadra && punteggio) rows.push(`${rows.length + 1}. ${squadra}|${punteggio}`);
-    });
+    const key = giornata ? `G${giornata}` : '';
+    if (key && Array.isArray(classifica)) {
+        const scored = classifica
+            .map((c: any) => ({
+                squadra: pulisci(c?.Team || c?.squadra),
+                punteggio: numeroDaCella(c?.[key]),
+            }))
+            .filter((x): x is { squadra: string; punteggio: number } => !!x.squadra && x.punteggio !== null)
+            .sort((a, b) => b.punteggio - a.punteggio);
+        scored.slice(0, 5).forEach((p) => {
+            rows.push(`${rows.length + 1}. ${p.squadra}|${formatPunti(p.punteggio)}`);
+        });
+    }
+    if (rows.length < 5) {
+        const podio = Array.isArray(dati?.podio) ? dati.podio : [];
+        podio.forEach((p: any) => {
+            const squadra = pulisci(p?.squadra);
+            const punteggio = pulisci(p?.punteggio);
+            if (squadra && punteggio && rows.length < 3) rows.push(`${rows.length + 1}. ${squadra}|${punteggio}`);
+        });
+    }
     return { title: '🏆 TOP 5 DI GIORNATA', rows };
 }
 
@@ -481,7 +511,16 @@ export async function POST(request: NextRequest) {
         );
     }
 
-    const box1 = costruisciBox1(dati);
+    let classificaPiena: any[] = [];
+    try {
+        const classificaRes = await fetch(`${origin}/api/classifica?stagione=${encodeURIComponent(stagione)}`, { cache: 'no-store' });
+        const classificaJson = await classificaRes.json();
+        classificaPiena = Array.isArray(classificaJson?.classifica) ? classificaJson.classifica : [];
+    } catch {
+        classificaPiena = [];
+    }
+
+    const box1 = costruisciBox1(dati, giornata, classificaPiena);
     const box2 = costruisciBox2(dati);
     const box3 = costruisciBox3(dati);
 

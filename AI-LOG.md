@@ -104,6 +104,7 @@ bug del titolo doppio nell'articolo di Gazzetta (due sessioni diverse
 hanno tolto lo stesso H1 duplicato, senza sapere l'una dell'altra,
 cancellando l'unico titolo rimasto).
 
+- 2026-12-01 — Hermes: il box «TOP 5 DI GIORNATA» usava il podio del dashboard (3). Ora prende i primi 5 dalla colonna G della classifica. G13 aggiornata: quarto Stoke Azzo e quinto Gli 883, pari a 87. La copertina si ricostruisce sull'hero già approvato, senza nuova illustrazione.
 - 2026-11-02 — Hermes: copertine e hero Gazzetta da PNG a WebP q80, max 1600px. `public/image/gazzetta` 70.5 → 8.7 MB (−61.8 nel checkout; la storia git tiene i blob vecchi, niente rewrite). Pipeline pubblica `.webp`. Carta-velo resta PNG. File: `public/image/gazzetta`, `image:` nei md, `publish/route.ts`, `rigenera-copertina`, `scripts/gazzetta`.
 - 2026-09-10 — Hermes: classifica, Media e ultime 5 nascoste di default (toggle «Media e U5»); U5 a pillole colorate, non stringa. File: `app/classifica/page.tsx`.
 - 2026-09-10 — Hermes: stats Sofascore-like live; eventi a card 1°/2° + assist da relatedPlayerId; formazioni usano tacticalX/Y (erano stringhe, sembravano un 4-3-3); classifica Serie A GF/GS; classifica lega media+U5. File: TeamStats, MatchSheet, Pitch, lega-normalize, classifica, risultati-serie-a/page.
