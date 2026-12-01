@@ -62,7 +62,7 @@ export function SelettoreGiornata({
                 ))}
             </select>
 
-            <ChevronDown className="pointer-events-none absolute right-3.5 w-4 h-4 text-[color:var(--fumo)] group-hover:text-[color:var(--calce)]/80 transition-colors" />
+            <ChevronDown className="pointer-events-none absolute right-3.5 w-4 h-4 text-[color:var(--fumo)] group-hover:text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] transition-colors" />
         </label>
     );
 }

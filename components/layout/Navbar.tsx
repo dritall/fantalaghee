@@ -35,7 +35,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
                             "group relative px-3.5 py-2 text-[12px] font-black uppercase tracking-[0.08em] whitespace-nowrap transition-colors duration-200",
-                            isActive ? "text-[color:var(--calce)]" : "text-[color:var(--calce)]/70 hover:text-[color:var(--calce)]"
+                            isActive ? "text-[color:var(--calce)]" : "text-[color:color-mix(in_srgb,var(--calce)_70%,transparent)] hover:text-[color:var(--calce)]"
                         )}
                     >
                         <span className="relative z-10 flex items-center gap-1.5">
@@ -91,7 +91,7 @@ function ScrollProgress() {
         <div className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden" aria-hidden="true">
             <div className="h-full w-full gradient-bar opacity-35" />
             <div
-                className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-300 to-secondary shadow-[0_0_10px_rgba(34,211,238,0.7)] transition-[width] duration-150 ease-out"
+                className="absolute inset-y-0 left-0 bg-gradient-to-r from-[color:var(--vermiglio)] to-[color:var(--lario)] transition-[width] duration-150 ease-out"
                 style={{ width: `${progress * 100}%` }}
             />
         </div>
@@ -125,8 +125,8 @@ export function Navbar() {
             className={cn(
                 "fixed top-0 w-full z-50 transition-all duration-300",
                 scrolled
-                    ? "bg-[color:var(--fondale)]/95 backdrop-blur-xl border-b border-[color:var(--filo-alto)] shadow-[0_6px_24px_var(--ombra)]"
-                    : "bg-[color:var(--fondale)]/85 backdrop-blur-xl border-b border-[color:var(--filo)]"
+                    ? "bg-[color:color-mix(in_srgb,var(--fondale)_95%,transparent)] backdrop-blur-xl border-b border-[color:var(--filo-alto)] shadow-[0_6px_24px_var(--ombra)]"
+                    : "bg-[color:color-mix(in_srgb,var(--fondale)_85%,transparent)] backdrop-blur-xl border-b border-[color:var(--filo)]"
             )}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,7 +153,7 @@ export function Navbar() {
                         </span>
 
                         <span className="hidden sm:flex flex-col leading-none pl-3 border-l border-[color:var(--filo)]">
-                            <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[color:var(--calce)]/80">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]">
                                 {LEAGUE_TAGLINE}
                             </span>
                             <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.22em] text-[color:var(--fumo)]">
@@ -163,7 +163,7 @@ export function Navbar() {
                     </SeasonLink>
 
                     {/* ============ MENU DESKTOP ============ */}
-                    <div className="hidden lg:flex items-center gap-0.5 rounded-full border border-[color:var(--filo)] bg-[color:var(--fondale)]/70 p-1 backdrop-blur-sm">
+                    <div className="hidden lg:flex items-center gap-0.5 rounded-full border border-[color:var(--filo)] bg-[color:color-mix(in_srgb,var(--fondale)_70%,transparent)] p-1 backdrop-blur-sm">
                         <NavLinks />
                     </div>
 
@@ -172,8 +172,8 @@ export function Navbar() {
                         <a
                             href={REGOLAMENTO_PDF_URL}
                             download
-                            className="group hidden md:inline-flex items-center gap-2 rounded-full border border-[color:var(--calce)]/25 bg-[color:var(--fondale)]/70 px-3.5 py-1.5
-                                       text-[11px] font-black uppercase tracking-[0.1em] text-[color:var(--calce)]/85 backdrop-blur-md transition-all duration-200
+                            className="group hidden md:inline-flex items-center gap-2 rounded-full border border-[color:color-mix(in_srgb,var(--calce)_25%,transparent)] bg-[color:color-mix(in_srgb,var(--fondale)_70%,transparent)] px-3.5 py-1.5
+                                       text-[11px] font-black uppercase tracking-[0.1em] text-[color:color-mix(in_srgb,var(--calce)_85%,transparent)] backdrop-blur-md transition-all duration-200
                                        hover:bg-[color:var(--calce)] hover:text-[color:var(--pece)] hover:border-[color:var(--calce)]"
                             title="Scarica il regolamento in PDF"
                         >
@@ -188,7 +188,7 @@ export function Navbar() {
 
                         <button
                             onClick={() => setIsOpen((v) => !v)}
-                            className="lg:hidden p-2 rounded-[var(--ro-s)] border border-[color:var(--filo)] text-[color:var(--calce)]/80 hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] hover:border-[color:var(--calce)] transition-colors"
+                            className="lg:hidden p-2 rounded-[var(--ro-s)] border border-[color:var(--filo)] text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] hover:border-[color:var(--calce)] transition-colors"
                             aria-label={isOpen ? "Chiudi il menu" : "Apri il menu"}
                             aria-expanded={isOpen}
                         >
@@ -208,7 +208,7 @@ export function Navbar() {
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:hidden bg-[color:var(--fondale)]/97 backdrop-blur-2xl border-t border-[color:var(--filo)] overflow-hidden"
+                        className="lg:hidden bg-[color:color-mix(in_srgb,var(--fondale)_97%,transparent)] backdrop-blur-2xl border-t border-[color:var(--filo)] overflow-hidden"
                     >
                         <div className="px-4 pt-4 pb-8 space-y-1.5 max-h-[calc(100vh-4rem)] overflow-y-auto custom-scrollbar">
                             <SeasonLink
@@ -218,7 +218,7 @@ export function Navbar() {
                                     "flex items-center gap-3 px-3 py-3 rounded-2xl text-base font-semibold transition-colors",
                                     pathname === "/"
                                         ? "bg-[color:var(--velo-alto)] text-[color:var(--calce)] border border-[color:var(--filo)]"
-                                        : "text-[color:var(--calce)]/80 hover:text-[color:var(--calce)] hover:bg-[color:var(--velo)]"
+                                        : "text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] hover:text-[color:var(--calce)] hover:bg-[color:var(--velo)]"
                                 )}
                             >
                                 <Home className="w-5 h-5" />

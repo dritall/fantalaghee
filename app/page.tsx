@@ -31,7 +31,7 @@ export default function Home() {
         <header className="flex flex-col items-center text-center gap-3" data-rivela="scala">
           <Marchio priority className="w-[180px] md:w-[240px] h-auto" />
 
-          <h1 className="border-y-2 border-[color:var(--calce)]/70 bg-[color:var(--pece)]/70 px-5 py-2
+          <h1 className="border-y-2 border-[color:color-mix(in_srgb,var(--calce)_70%,transparent)] bg-[color:color-mix(in_srgb,var(--pece)_70%,transparent)] px-5 py-2
                          text-[10px] md:text-[11px] font-black uppercase tracking-[0.32em] text-[color:var(--calce)] backdrop-blur-sm">
             {LEAGUE_TAGLINE}
           </h1>
@@ -61,8 +61,8 @@ export default function Home() {
               {/* due veli incrociati: quello verticale regge il titolo, quello
                   orizzontale tiene pulito il lato da cui si legge. Con una
                   copertina qualsiasi il testo deve restare leggibile. */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--pece)] via-[color:var(--pece)]/94 to-[color:var(--pece)]/50" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--pece)]/85 via-[color:var(--pece)]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--pece)] via-[color:color-mix(in_srgb,var(--pece)_94%,transparent)] to-[color:color-mix(in_srgb,var(--pece)_50%,transparent)]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[color:color-mix(in_srgb,var(--pece)_85%,transparent)] via-[color:color-mix(in_srgb,var(--pece)_25%,transparent)] to-transparent" />
               <div className="relative z-10 flex min-h-[230px] md:min-h-[300px] flex-col justify-end p-6 md:p-9">
                 <span className="timbro w-fit bg-[color:var(--vermiglio)] text-[color:var(--su-chiaro)]">
                   <Newspaper className="w-3 h-3" />
@@ -72,7 +72,7 @@ export default function Home() {
                   {latestArticle.title}
                 </h3>
                 {latestArticle.description && (
-                  <p className="mt-3 line-clamp-2 font-serif italic text-sm text-[color:var(--calce)]/80 md:max-w-2xl">
+                  <p className="mt-3 line-clamp-2 font-serif italic text-sm text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] md:max-w-2xl">
                     {latestArticle.description}
                   </p>
                 )}

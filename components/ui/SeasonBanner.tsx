@@ -16,11 +16,11 @@ function SeasonBannerInner() {
 
     return (
         <div
-            className="flex items-center gap-3 rounded-2xl border border-[color:var(--archivio)]/35 bg-[color:var(--archivio)]/[0.12] px-4 py-3
+            className="flex items-center gap-3 rounded-2xl border border-[color:color-mix(in_srgb,var(--archivio)_35%,transparent)] bg-[color:color-mix(in_srgb,var(--archivio)_12%,transparent)] px-4 py-3
                        text-[color:var(--calce)] backdrop-blur-md animate-fade-up"
             role="status"
         >
-            <span className="w-8 h-8 rounded-xl bg-[color:var(--archivio)]/15 border border-[color:var(--archivio)]/35 flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-[color:color-mix(in_srgb,var(--archivio)_15%,transparent)] border border-[color:color-mix(in_srgb,var(--archivio)_35%,transparent)] flex items-center justify-center shrink-0">
                 <History className="w-4 h-4 text-[color:var(--archivio)]" />
             </span>
             <p className="flex-1 text-xs sm:text-sm font-semibold leading-snug">
@@ -29,9 +29,9 @@ function SeasonBannerInner() {
             </p>
             <Link
                 href={pathname}
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[color:var(--archivio)]/15 border border-[color:var(--archivio)]/40
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[color:color-mix(in_srgb,var(--archivio)_15%,transparent)] border border-[color:color-mix(in_srgb,var(--archivio)_40%,transparent)]
                            px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-[color:var(--calce)]
-                           hover:bg-[color:var(--archivio)]/25 transition-colors"
+                           hover:bg-[color:color-mix(in_srgb,var(--archivio)_25%,transparent)] transition-colors"
             >
                 Torna al {SEASONS[CURRENT_SEASON].label}
                 <ArrowRight className="w-3.5 h-3.5" />

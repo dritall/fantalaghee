@@ -370,7 +370,7 @@ function ClassificaContent() {
                                         index === 0
                                             ? "border-[color:var(--vermiglio)]"
                                             : index < 3
-                                              ? "border-[color:var(--calce)]/40"
+                                              ? "border-[color:color-mix(in_srgb,var(--calce)_40%,transparent)]"
                                               : "border-[color:var(--filo)]"
                                     )}
                                 >
@@ -408,7 +408,7 @@ function ClassificaContent() {
                                     <span className="text-right shrink-0">
                                         <span className="numerone block text-[color:var(--lario)] text-[26px]">
                                             {mobileView === "totale" ? (
-                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={value} />
+                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={stripDecorations(team.Generale) ? numeroIt(totaleOra(team)) : value} />
                                             ) : value}
                                         </span>
                                         <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-[color:var(--fumo)] mt-1.5">
@@ -495,7 +495,7 @@ function ClassificaContent() {
                                         </td>
 
                                         <td className="sticky left-14 z-30 bg-[color:var(--pece)] py-2.5 px-3 border-b border-r border-[color:var(--filo)] group-hover:bg-[color:var(--secca)]">
-                                            <span className="stampino text-[15px] text-[color:var(--calce)]/90 group-hover:text-[color:var(--calce)] transition-colors">
+                                            <span className="stampino text-[15px] text-[color:color-mix(in_srgb,var(--calce)_90%,transparent)] group-hover:text-[color:var(--calce)] transition-colors">
                                                 {team.Team}
                                             </span>
                                             {assestato && <Delta d={deltaDi(team, leaderboard.indexOf(team))} />}
@@ -503,7 +503,7 @@ function ClassificaContent() {
 
                                         <td className="sticky left-[calc(3.5rem+190px)] z-30 bg-[color:var(--secca)] py-2.5 px-3 text-center border-b border-r border-[color:var(--filo-alto)] group-hover:bg-[color:var(--secca)]">
                                             <span className="numerone text-[color:var(--lario)] text-[22px]">
-                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={stripDecorations(team.Generale)} />
+                                                <Conta da={totalePrima(team)} a={totaleOra(team)} via={assestato && !ridotto} fine={stripDecorations(team.Generale) ? numeroIt(totaleOra(team)) : "-"} />
                                             </span>
                                         </td>
                                         {mostraExtra && (
@@ -530,14 +530,14 @@ function ClassificaContent() {
                                                     key={g}
                                                     className={cn(
                                                         "p-2.5 text-center border-b border-r border-[color:var(--filo)] tabular-nums transition-colors",
-                                                        "group-hover:bg-[color:var(--calce)]/[0.04]",
+                                                        "group-hover:bg-[color:color-mix(in_srgb,var(--calce)_4%,transparent)]",
                                                         isBest
                                                             ? "bg-[color:var(--viola)] text-[color:var(--su-colore)] font-black"
                                                             : isSecond
                                                               ? "bg-[color:var(--calce)] text-[color:var(--pece)] font-black"
                                                               : "text-[color:var(--fumo)]",
                                                         g === colonnaGiornata && giornataScelta !== null && !isBest && !isSecond &&
-                                                            "bg-[color:var(--lario)]/10 text-[color:var(--su-colore)]"
+                                                            "bg-[color:color-mix(in_srgb,var(--lario)_10%,transparent)] text-[color:var(--calce)] font-bold"
                                                     )}
                                                 >
                                                     {raw || "-"}

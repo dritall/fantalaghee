@@ -273,7 +273,7 @@ function ScoutHubContent() {
             <button key={t.id} onClick={() => setActiveTab(t.id)}
               aria-pressed={activeTab === t.id}
               className={`relative flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-[10px] font-black uppercase tracking-[0.16em] transition-colors duration-300
-                ${activeTab === t.id ? 'text-[color:var(--calce)]' : 'text-[color:var(--fumo)] hover:text-[color:var(--calce)]/80'}`}>
+                ${activeTab === t.id ? 'text-[color:var(--calce)]' : 'text-[color:var(--fumo)] hover:text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]'}`}>
               {activeTab === t.id && (
                 <span className="absolute inset-0 rounded-full bg-[color:var(--fondale)] shadow-[0_4px_14px_var(--ombra)] border-b-2 border-[color:var(--vermiglio)]" />
               )}
@@ -286,21 +286,21 @@ function ScoutHubContent() {
         {seasonUnavailable ? (
           <div className="surface rounded-[var(--ro-m)] p-12 flex flex-col items-center justify-center gap-4 text-center">
             <AlertTriangle className="w-10 h-10 text-[color:var(--fumo)]" />
-            <p className="text-[color:var(--calce)]/80 text-sm font-black uppercase tracking-widest">Calendario non ancora disponibile</p>
+            <p className="text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] text-sm font-black uppercase tracking-widest">Calendario non ancora disponibile</p>
             <p className="text-[color:var(--fumo)] text-xs max-w-md leading-relaxed">Lega Serie A non ha ancora pubblicato il calendario della stagione {seasonLabel}. Torna a controllare più avanti.</p>
           </div>
         ) : initializingRound ? (
           <div className="flex flex-col items-center justify-center gap-4 py-24">
             <div className="relative">
               <Loader2 className="w-9 h-9 text-[color:var(--lario)] animate-spin" />
-              <div className="absolute inset-0 bg-[color:var(--lario)]/25 blur-xl rounded-full animate-pulse" />
+              <div className="absolute inset-0 bg-[color:color-mix(in_srgb,var(--lario)_25%,transparent)] blur-xl rounded-full animate-pulse" />
             </div>
             <p className="text-[color:var(--fumo)] text-[11px] font-black uppercase tracking-[0.28em]">Cerco la giornata in corso…</p>
           </div>
         ) : selectedRound === null ? (
           <div className="surface rounded-[var(--ro-m)] p-12 flex flex-col items-center justify-center gap-4 text-center">
             <AlertTriangle className="w-10 h-10 text-[color:var(--fumo)]" />
-            <p className="text-[color:var(--calce)]/80 text-sm font-black uppercase tracking-widest">Dati non disponibili</p>
+            <p className="text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] text-sm font-black uppercase tracking-widest">Dati non disponibili</p>
             <p className="text-[color:var(--fumo)] text-xs max-w-md leading-relaxed break-all">{matchError || 'Lega Serie A non ha risposto. Riprova più tardi.'}</p>
           </div>
         ) : (
@@ -314,7 +314,7 @@ function ScoutHubContent() {
                     disabled={selectedRound <= 1}
                     aria-label="Giornata precedente"
                     className="shrink-0 w-9 h-9 rounded-full border border-[color:var(--filo)] bg-[color:var(--velo)] flex items-center justify-center
-                               text-[color:var(--calce)]/80 hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] disabled:opacity-25 disabled:pointer-events-none transition-all"
+                               text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] disabled:opacity-25 disabled:pointer-events-none transition-all"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -337,7 +337,7 @@ function ScoutHubContent() {
                     disabled={selectedRound >= TOTAL_ROUNDS}
                     aria-label="Giornata successiva"
                     className="shrink-0 w-9 h-9 rounded-full border border-[color:var(--filo)] bg-[color:var(--velo)] flex items-center justify-center
-                               text-[color:var(--calce)]/80 hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] disabled:opacity-25 disabled:pointer-events-none transition-all"
+                               text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] disabled:opacity-25 disabled:pointer-events-none transition-all"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -425,7 +425,7 @@ function ScoutHubContent() {
                                 <TeamLogo team={home} className="w-9 h-9 sm:w-8 sm:h-8 transition-transform duration-300 group-hover:scale-110" />
                                 {/* Su telefono la schedina si stringe: parla solo lo stemma */}
                                 <span
-                                  className={`hidden sm:block text-[13px] truncate ${homeWin ? 'font-black' : played ? 'font-bold text-[color:var(--fumo)]' : 'font-bold text-[color:var(--calce)]/80'}`}
+                                  className={`hidden sm:block text-[13px] truncate ${homeWin ? 'font-black' : played ? 'font-bold text-[color:var(--fumo)]' : 'font-bold text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]'}`}
                                   style={homeWin ? { color: cardColors.home } : undefined}
                                 >
                                   {home.name}
@@ -440,7 +440,7 @@ function ScoutHubContent() {
 
                               <div className="flex-1 min-w-0 flex items-center gap-2.5 justify-end">
                                 <span
-                                  className={`hidden sm:block text-[13px] truncate text-right ${awayWin ? 'font-black' : played ? 'font-bold text-[color:var(--fumo)]' : 'font-bold text-[color:var(--calce)]/80'}`}
+                                  className={`hidden sm:block text-[13px] truncate text-right ${awayWin ? 'font-black' : played ? 'font-bold text-[color:var(--fumo)]' : 'font-bold text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]'}`}
                                   style={awayWin ? { color: cardColors.away } : undefined}
                                 >
                                   {away.name}
@@ -465,7 +465,7 @@ function ScoutHubContent() {
                   <div className="grid grid-cols-14 items-center py-2.5 px-3 text-[9px] font-black uppercase text-[color:var(--fumo)] border-b border-[color:var(--filo)] tracking-[0.16em]" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
                     <span className="text-center">#</span>
                     <span className="col-span-3">Squadra</span>
-                    <span className="text-center text-[color:var(--lario)]/80">Pt</span>
+                    <span className="text-center text-[color:color-mix(in_srgb,var(--lario)_80%,transparent)]">Pt</span>
                     <span className="text-center">G</span>
                     <span className="text-center text-emerald-600/80">V</span>
                     <span className="text-center">N</span>
@@ -503,7 +503,7 @@ function ScoutHubContent() {
 
                           <div className="col-span-3 flex items-center gap-3 min-w-0">
                             <TeamLogo team={t} className="w-7 h-7 shrink-0" />
-                            <span className="text-xs font-black uppercase tracking-tight truncate text-[color:var(--calce)]/80 group-hover:text-[color:var(--calce)] transition-colors">
+                            <span className="text-xs font-black uppercase tracking-tight truncate text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] group-hover:text-[color:var(--calce)] transition-colors">
                               {t.name}
                             </span>
                           </div>

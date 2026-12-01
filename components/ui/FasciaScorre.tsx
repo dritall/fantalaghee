@@ -40,10 +40,10 @@ function Serie({ voci, ariaHidden }: { voci: Voce[]; ariaHidden?: boolean }) {
             {voci.map((v, i) => (
                 <span key={`${v.forte}-${v.debole}-${i}`} className="flex items-center gap-2.5 px-5 whitespace-nowrap">
                     <span className="numerone text-[13px] text-[color:var(--su-chiaro)]">{v.forte}</span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[color:var(--su-chiaro)]/80">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--su-chiaro)_80%,transparent)]">
                         {v.debole}
                     </span>
-                    <span className="ml-3 h-1.5 w-1.5 rotate-45 bg-[color:var(--su-chiaro)]/40" />
+                    <span className="ml-3 h-1.5 w-1.5 rotate-45 bg-[color:color-mix(in_srgb,var(--su-chiaro)_40%,transparent)]" />
                 </span>
             ))}
         </div>

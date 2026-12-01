@@ -111,7 +111,7 @@ export function TeamLogo({ team, className }: { team: any; className: string }) 
             <div
                 className={`${className} bg-[color:var(--secca)] rounded-full flex items-center justify-center border border-[color:var(--filo)] shrink-0 overflow-hidden`}
             >
-                <span className="text-[10px] font-black tracking-widest text-[color:var(--lario)]/80 leading-none">
+                <span className="text-[10px] font-black tracking-widest text-[color:color-mix(in_srgb,var(--lario)_80%,transparent)] leading-none">
                     {teamName.substring(0, 3).toUpperCase()}
                 </span>
             </div>

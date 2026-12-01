@@ -17,6 +17,7 @@ import { LEAGUE_TAGLINE } from "@/lib/seasons";
 const link = [
     { name: "Classifica", href: "/classifica" },
     { name: "Verdetto", href: "/verdetto" },
+    { name: "Coppe", href: "/coppe" },
     { name: "Serie A", href: "/risultati-serie-a" },
     { name: "Gazzetta", href: "/gazzetta" },
     { name: "Regolamento", href: "/regolamento" },

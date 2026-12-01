@@ -171,7 +171,7 @@ export function PlayerSheet({
         // intrappolerebbe nel proprio stacking context.
         <Dialog.Root open onOpenChange={(o) => !o && onClose()}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[120] bg-[color:var(--pece)]/85 backdrop-blur-md" />
+                <Dialog.Overlay className="fixed inset-0 z-[120] bg-[color:color-mix(in_srgb,var(--pece)_85%,transparent)] backdrop-blur-md" />
                 <Dialog.Content
                     aria-describedby={undefined}
                     className="fixed z-[121] inset-x-0 bottom-0 md:inset-0 md:m-auto
@@ -204,7 +204,7 @@ export function PlayerSheet({
                                     className="relative w-16 h-16 rounded-[var(--ro-s)] border-2 bg-[color:var(--secca)] shrink-0 flex items-center justify-center"
                                     style={{ borderColor: accent }}
                                 >
-                                    <span className="text-xl font-black text-[color:var(--calce)]/80 tabular-nums">
+                                    <span className="text-xl font-black text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] tabular-nums">
                                         {player.number ?? "–"}
                                     </span>
                                 </span>
@@ -223,7 +223,7 @@ export function PlayerSheet({
                                 onClick={onClose}
                                 aria-label="Chiudi"
                                 className="relative w-9 h-9 rounded-full border border-[color:var(--filo)] bg-[color:var(--velo-alto)] flex items-center justify-center
-                                           text-[color:var(--calce)]/80 hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] transition-colors shrink-0"
+                                           text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] hover:text-[color:var(--calce)] hover:bg-[color:var(--velo-alto)] transition-colors shrink-0"
                             >
                                 <X className="w-4 h-4" />
                             </button>

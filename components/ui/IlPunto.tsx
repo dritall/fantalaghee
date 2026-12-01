@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarDays, Trophy, Flame, Shield } from "lucide-react";
 import { SeasonLink } from "@/components/ui/SeasonLink";
+import { Podio, type Gradino } from "@/components/ui/Podio";
 import { cn } from "@/lib/utils";
 import { formattaMigliaia, puntiGenerali } from "@/lib/numbers";
 import { PREMIO_GIORNATA_PRIMO, PREMIO_GIORNATA_SECONDO, CLASSIFICA_GENERALE } from "@/lib/premi-2627";
@@ -26,7 +27,7 @@ function numero(n: number): string {
     return formattaMigliaia(intero) + (dec ? `,${dec}` : "");
 }
 
-type Gradino = { squadra: string; valore: number; nota?: string; premio?: string };
+type Riga = { squadra: string; valore: number; nota?: string; premio?: string };
 type Modo = "giornata" | "totale";
 
 export function IlPunto() {
@@ -58,10 +59,10 @@ export function IlPunto() {
                 : ps?.secondo && p === ps.secondo.punteggio
                   ? `+${numero(PREMIO_GIORNATA_SECONDO / ps.secondo.squadre.length)} 🍆`
                   : undefined;
-        const giornata: Gradino[] = punteggi.slice(0, 3).map((p) => ({ squadra: p.squadra, valore: p.punteggio, premio: premio(p.punteggio) }));
+        const giornata: Riga[] = punteggi.slice(0, 3).map((p) => ({ squadra: p.squadra, valore: p.punteggio, premio: premio(p.punteggio) }));
         const ordinate = [...righe].sort((a, b) => puntiGenerali(b) - puntiGenerali(a));
         const capo = puntiGenerali(ordinate[0]);
-        const totale: Gradino[] = ordinate.slice(0, 3).map((r, i) => ({
+        const totale: Riga[] = ordinate.slice(0, 3).map((r, i) => ({
             squadra: String(r.Team ?? ""),
             valore: puntiGenerali(r),
             nota: i === 0 ? "in testa" : `−${numero(capo - puntiGenerali(r))}`,
@@ -84,13 +85,9 @@ export function IlPunto() {
         return { d, capi: GIRONI.map((k) => ({ g: k, nome: d.squadre[g.classifiche[k][0].id].nome, pt: g.classifiche[k][0].pt })), pieni, rec };
     }, []);
 
-    const podio = calc ? (modo === "giornata" ? calc.giornata : calc.totale) : [];
-    // in mezzo il primo, a sinistra il secondo, a destra il terzo
-    const ordine = podio.length === 3 ? [podio[1], podio[0], podio[2]] : podio;
-    const altezze = podio.length === 3 ? [110, 150, 82] : [150, 110, 82];
-    const colori = podio.length === 3 ? ["bg-[color:var(--calce)]", "bg-[color:var(--viola)]", "bg-[color:var(--lario)]"] : [];
-    const posti = podio.length === 3 ? [2, 1, 3] : [1, 2, 3];
-    const ritardi = [0.18, 0, 0.32];
+    const podio: Gradino[] = calc
+        ? (modo === "giornata" ? calc.giornata : calc.totale).map((g) => ({ ...g, valore: numero(g.valore) }))
+        : [];
 
     return (
         <div className="space-y-3">
@@ -115,35 +112,8 @@ export function IlPunto() {
                 {/* ------------------------------------------------------- podio */}
                 <SeasonLink href={modo === "giornata" ? "/verdetto" : "/classifica"} className="scheda group block p-4 md:col-span-2">
                     {calc ? (
-                        <div key={modo} className="grid grid-cols-3 items-end gap-2.5">
-                            {ordine.map((g, i) => (
-                                <div key={g.squadra} className="flex min-w-0 flex-col">
-                                    <motion.div
-                                        className="min-w-0 px-1 pb-2 text-center"
-                                        initial={ridotto ? false : { opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: ritardi[i] + 0.45 }}
-                                    >
-                                        <b className="stampino block truncate text-[14px] md:text-[16px] text-[color:var(--calce)]">{g.squadra}</b>
-                                        <span className="numerone mt-1 block text-[26px] md:text-[32px] text-[color:var(--lario)]">{numero(g.valore)}</span>
-                                        {g.nota && <small className="block text-[11px] text-[color:var(--fumo)]">{g.nota}</small>}
-                                        {g.premio && (
-                                            <em className="mt-1.5 inline-block rounded-full bg-[color-mix(in_srgb,var(--viola)_10%,transparent)] px-2 py-0.5 text-[10px] font-black not-italic text-[color:var(--viola)]">
-                                                {g.premio}
-                                            </em>
-                                        )}
-                                    </motion.div>
-                                    <motion.div
-                                        className={cn("grid origin-bottom place-items-start justify-center rounded-t-[var(--ro-m)] rounded-b-md pt-2.5", colori[i])}
-                                        style={{ height: altezze[i] }}
-                                        initial={ridotto ? false : { scaleY: 0 }}
-                                        animate={{ scaleY: 1 }}
-                                        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: ritardi[i] }}
-                                    >
-                                        <span className="numerone text-[38px] md:text-[44px] text-[color:var(--pece)]">{posti[i]}</span>
-                                    </motion.div>
-                                </div>
-                            ))}
+                        <div key={modo}>
+                            <Podio gradini={podio} />
                         </div>
                     ) : (
                         <p className="py-10 text-center text-sm text-[color:var(--fumo)]">
@@ -213,7 +183,7 @@ export function IlPunto() {
                             initial={ridotto ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}>
                             <small className="block text-[10px] font-black uppercase tracking-[0.16em] text-[color:var(--fumo)]">Girone {c.g}</small>
-                            <b className="numerone block truncate text-[19px] uppercase">{c.nome}</b>
+                            <b className="numerone line-clamp-2 block break-words text-[17px] uppercase leading-tight">{c.nome}</b>
                             <span className="text-xs text-[color:var(--fumo)]">in testa con {c.pt} pt</span>
                         </motion.div>
                     ))}

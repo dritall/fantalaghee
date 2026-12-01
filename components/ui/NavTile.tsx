@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Activity, Trophy, ShieldCheck, BookOpen, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Activity, Trophy, ShieldCheck, BookOpen, Shield, Newspaper, type LucideIcon } from "lucide-react";
 import { SeasonLink } from "@/components/ui/SeasonLink";
 
 export type NavTileData = {
@@ -65,7 +65,7 @@ export function NavTile({ item, index }: { item: NavTileData; index: number }) {
                     >
                         <Icon className="h-6 w-6" strokeWidth={2.2} style={{ color: item.hex }} />
                     </span>
-                    <span className="numerone text-[13px] text-[color:var(--fumo)]/70">
+                    <span className="numerone text-[13px] text-[color:color-mix(in_srgb,var(--fumo)_70%,transparent)]">
                         {String(index + 1).padStart(2, "0")}
                     </span>
                 </span>
@@ -92,7 +92,9 @@ export function NavTile({ item, index }: { item: NavTileData; index: number }) {
 const navItems: NavTileData[] = [
     { href: "/classifica", icon: Trophy, title: "Classifica", desc: "Chi comanda la lega, giornata per giornata", hex: "var(--lario)" },
     { href: "/verdetto", icon: ShieldCheck, title: "Verdetto", desc: "Premi, statistiche e record di stagione", hex: "var(--viola)" },
+    { href: "/coppe", icon: Shield, title: "Coppe", desc: "Gironi, partite e tabellone se finisse oggi", hex: "var(--vermiglio-testo)" },
     { href: "/risultati-serie-a", icon: Activity, title: "Serie A", desc: "Risultati, formazioni e classifica reale", hex: "var(--vermiglio)" },
+    { href: "/gazzetta", icon: Newspaper, title: "Gazzetta", desc: "Il giornale della lega, a ogni giornata", hex: "var(--lario)" },
     { href: "/regolamento", icon: BookOpen, title: "Regolamento", desc: "Le regole del gioco, senza discussioni", hex: "var(--calce)" },
 ];
 
@@ -104,7 +106,7 @@ const navItems: NavTileData[] = [
  */
 export function NavGrid() {
     return (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
             {navItems.map((item, index) => (
                 <NavTile key={item.href} item={item} index={index} />
             ))}

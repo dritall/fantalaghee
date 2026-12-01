@@ -45,8 +45,8 @@ export default function ErrorBoundary({
                         </button>
                         <SeasonLink
                             href="/"
-                            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--filo-alto)] bg-[color:var(--fondale)]/70 px-5 py-2.5
-                                       text-[12px] font-black uppercase tracking-[0.14em] text-[color:var(--calce)]/85 backdrop-blur-md transition-colors hover:bg-[color:var(--calce)] hover:text-[color:var(--pece)]"
+                            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--filo-alto)] bg-[color:color-mix(in_srgb,var(--fondale)_70%,transparent)] px-5 py-2.5
+                                       text-[12px] font-black uppercase tracking-[0.14em] text-[color:color-mix(in_srgb,var(--calce)_85%,transparent)] backdrop-blur-md transition-colors hover:bg-[color:var(--calce)] hover:text-[color:var(--pece)]"
                         >
                             <Home className="w-4 h-4" />
                             Torna alla home

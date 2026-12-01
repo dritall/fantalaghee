@@ -108,8 +108,8 @@ export function SeasonSwitcher() {
                                         className={cn(
                                             "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border",
                                             s.archived
-                                                ? "bg-[color:var(--archivio)]/15 border-[color:var(--archivio)]/45 text-[color:var(--archivio)]"
-                                                : "bg-[color:var(--lario)]/15 border-[color:var(--lario)]/40 text-[color:var(--lario)]"
+                                                ? "bg-[color:color-mix(in_srgb,var(--archivio)_15%,transparent)] border-[color:color-mix(in_srgb,var(--archivio)_45%,transparent)] text-[color:var(--archivio)]"
+                                                : "bg-[color:color-mix(in_srgb,var(--lario)_15%,transparent)] border-[color:color-mix(in_srgb,var(--lario)_40%,transparent)] text-[color:var(--lario)]"
                                         )}
                                     >
                                         {s.archived ? <History className="w-3.5 h-3.5" /> : <Radio className="w-3.5 h-3.5" />}
@@ -118,7 +118,7 @@ export function SeasonSwitcher() {
                                         <span
                                             className={cn(
                                                 "block text-xs font-bold tabular-nums",
-                                                selected ? "text-[color:var(--calce)]" : "text-[color:var(--calce)]/80"
+                                                selected ? "text-[color:var(--calce)]" : "text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]"
                                             )}
                                         >
                                             {s.label}

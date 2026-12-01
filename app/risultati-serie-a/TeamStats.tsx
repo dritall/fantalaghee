@@ -204,7 +204,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="space-y-3">
             <h3 className="px-1 text-[17px] font-black tracking-tight text-[color:var(--calce)]">{title}</h3>
-            <div className="space-y-4 rounded-2xl border border-[color:var(--filo)] bg-[color:var(--velo)]/40 px-3.5 py-4">
+            <div className="space-y-4 rounded-2xl border border-[color:var(--filo)] bg-[color:color-mix(in_srgb,var(--velo)_40%,transparent)] px-3.5 py-4">
                 {children}
             </div>
         </section>
@@ -549,7 +549,7 @@ export function TeamStats({
 
     return (
         <div className="space-y-5 py-2">
-            <div className="sticky top-0 z-10 -mx-1 mb-1 rounded-[var(--ro-s)] bg-[color:var(--fondale)]/95 px-2 py-2 backdrop-blur">
+            <div className="sticky top-0 z-10 -mx-1 mb-1 rounded-[var(--ro-s)] bg-[color:color-mix(in_srgb,var(--fondale)_95%,transparent)] px-2 py-2 backdrop-blur">
                 <div className="mb-2 flex items-center justify-between gap-3">
                     <span className="flex min-w-0 items-center gap-2">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: colors.home }} />

@@ -217,7 +217,7 @@ export function AssistenteFluttuante() {
                 aria-label={aperto ? "Chiudi l'assistente" : "Chiedi al regolamento"}
                 className={cn(
                     "fixed bottom-5 left-5 z-[70] inline-flex items-center justify-center scatto",
-                    "h-11 w-11 rounded-full border border-[color:var(--pece)]/70 shadow-[0_10px_26px_-10px_rgba(11,34,51,0.6)]",
+                    "h-11 w-11 rounded-full border border-[color:color-mix(in_srgb,var(--pece)_70%,transparent)] shadow-[0_10px_26px_-10px_rgba(11,34,51,0.6)]",
                     "bg-[color:var(--calce)] text-[color:var(--pece)]",
                     aperto && "md:opacity-0 md:pointer-events-none"
                 )}
@@ -232,7 +232,7 @@ export function AssistenteFluttuante() {
                     aria-hidden="true"
                     tabIndex={-1}
                     onClick={() => setAperto(false)}
-                    className="fixed inset-0 z-[71] bg-[color:var(--pece)]/85 backdrop-blur-sm md:hidden animate-fade-up"
+                    className="fixed inset-0 z-[71] bg-[color:color-mix(in_srgb,var(--pece)_85%,transparent)] backdrop-blur-sm md:hidden animate-fade-up"
                 />
             )}
 
@@ -254,8 +254,8 @@ export function AssistenteFluttuante() {
                     "shadow-[0_-20px_60px_-24px_rgba(2,8,16,0.55)] md:shadow-[0_24px_60px_-24px_rgba(2,8,16,0.5)]"
                 )}
             >
-                <header className="flex items-center gap-3 px-4 py-3 border-b border-[color:var(--calce)]/25 bg-[color:var(--vermiglio)] shrink-0">
-                    <span className="w-9 h-9 flex items-center justify-center shrink-0 rounded-[var(--ro-s)] border border-[color:var(--calce)]/30">
+                <header className="flex items-center gap-3 px-4 py-3 border-b border-[color:color-mix(in_srgb,var(--calce)_25%,transparent)] bg-[color:var(--vermiglio)] shrink-0">
+                    <span className="w-9 h-9 flex items-center justify-center shrink-0 rounded-[var(--ro-s)] border border-[color:color-mix(in_srgb,var(--calce)_30%,transparent)]">
                         <MessagesSquare className="w-[18px] h-[18px] text-[color:var(--calce)]" strokeWidth={2.4} />
                     </span>
                     <span className="flex-1 min-w-0">
@@ -271,8 +271,8 @@ export function AssistenteFluttuante() {
                         <button
                             onClick={ricomincia}
                             aria-label="Ricomincia la conversazione"
-                            className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-[var(--ro-s)] border border-[color:var(--calce)]/40
-                                       text-[color:var(--calce)]/70 hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] active:scale-95 transition-all"
+                            className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-[var(--ro-s)] border border-[color:color-mix(in_srgb,var(--calce)_40%,transparent)]
+                                       text-[color:color-mix(in_srgb,var(--calce)_70%,transparent)] hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] active:scale-95 transition-all"
                         >
                             <RotateCcw className="w-3.5 h-3.5" />
                         </button>
@@ -283,8 +283,8 @@ export function AssistenteFluttuante() {
                             lanciatoreRef.current?.focus();
                         }}
                         aria-label="Chiudi"
-                        className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-[var(--ro-s)] border border-[color:var(--calce)]/40
-                                   text-[color:var(--calce)]/70 hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] active:scale-95 transition-all"
+                        className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-[var(--ro-s)] border border-[color:color-mix(in_srgb,var(--calce)_40%,transparent)]
+                                   text-[color:color-mix(in_srgb,var(--calce)_70%,transparent)] hover:text-[color:var(--pece)] hover:bg-[color:var(--calce)] active:scale-95 transition-all"
                     >
                         <X className="w-4 h-4" />
                     </button>
@@ -299,14 +299,14 @@ export function AssistenteFluttuante() {
                         m.ruolo === "utente" ? (
                             <p
                                 key={i}
-                                className="ml-auto max-w-[85%] w-fit rounded-[var(--ro-m)] rounded-br-[var(--ro-xs)] border border-[color:var(--lario)]/60 bg-[color:var(--lario)]/15
+                                className="ml-auto max-w-[85%] w-fit rounded-[var(--ro-m)] rounded-br-[var(--ro-xs)] border border-[color:color-mix(in_srgb,var(--lario)_60%,transparent)] bg-[color:color-mix(in_srgb,var(--lario)_15%,transparent)]
                                            px-3.5 py-2 text-sm text-[color:var(--calce)]"
                             >
                                 {m.testo}
                             </p>
                         ) : (
                             <div key={i} className="max-w-[92%] space-y-2">
-                                <div className="w-fit rounded-[var(--ro-m)] rounded-bl-[var(--ro-xs)] border border-[color:var(--filo)] bg-[color:var(--secca)] px-3.5 py-2.5 text-sm leading-relaxed text-[color:var(--calce)]/80">
+                                <div className="w-fit rounded-[var(--ro-m)] rounded-bl-[var(--ro-xs)] border border-[color:var(--filo)] bg-[color:var(--secca)] px-3.5 py-2.5 text-sm leading-relaxed text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]">
                                     <Testo contenuto={m.testo} />
                                 </div>
 
@@ -316,7 +316,7 @@ export function AssistenteFluttuante() {
                                             <button
                                                 key={sez}
                                                 onClick={() => apriArgomento(sez)}
-                                                className="rounded-full border border-[color:var(--lario)]/50 bg-[color:var(--lario)]/10 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.08em]
+                                                className="rounded-full border border-[color:color-mix(in_srgb,var(--lario)_50%,transparent)] bg-[color:color-mix(in_srgb,var(--lario)_10%,transparent)] px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.08em]
                                                            text-[color:var(--lario)] hover:bg-[color:var(--lario)] hover:text-[color:var(--su-colore)] active:scale-95 transition-all text-left"
                                             >
                                                 {ARGOMENTI.find((a) => a.sezione === sez)?.titolo}
@@ -394,7 +394,7 @@ export function AssistenteFluttuante() {
                             "shrink-0 inline-flex items-center justify-center w-[42px] h-[42px] rounded-full border transition-all",
                             bozza.trim()
                                 ? "bg-[color:var(--vermiglio)] border-[color:var(--vermiglio)] text-[color:var(--su-chiaro)] active:scale-95"
-                                : "bg-transparent border-[color:var(--filo)] text-[color:var(--fumo)]/50 cursor-not-allowed"
+                                : "bg-transparent border-[color:var(--filo)] text-[color:color-mix(in_srgb,var(--fumo)_50%,transparent)] cursor-not-allowed"
                         )}
                     >
                         <SendHorizonal className="w-4 h-4" />

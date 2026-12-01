@@ -400,12 +400,12 @@ function VistaGironi({ gir, dati, girone, setGirone, aperta, setAperta, mia, nom
                             )}
                             style={{ ["--ritardo" as string]: `${i * 60}ms` }}
                         >
-                            <small className={cn("flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em]", sel ? "text-[color:var(--pece)]/75" : "text-[color:var(--fumo)]")}>
+                            <small className={cn("flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em]", sel ? "text-[color:color-mix(in_srgb,var(--pece)_75%,transparent)]" : "text-[color:var(--fumo)]")}>
                                 Girone {g}
                                 {mia && dati.squadre[mia].girone === g && <span className="h-2 w-2 rounded-full bg-[color:var(--vermiglio)]" title="Qui c'è la tua squadra" />}
                             </small>
                             <b className="numerone block truncate text-[22px] uppercase">{nome(capo.id)}</b>
-                            <span className={cn("block truncate text-xs", sel ? "text-[color:var(--pece)]/75" : "text-[color:var(--fumo)]")}>in testa con {capo.pt} pt</span>
+                            <span className={cn("block truncate text-xs", sel ? "text-[color:color-mix(in_srgb,var(--pece)_75%,transparent)]" : "text-[color:var(--fumo)]")}>in testa con {capo.pt} pt</span>
                         </button>
                     );
                 })}
@@ -547,7 +547,7 @@ function VistaPartite({ gir, dati, turno, setTurno, filtroG, setFiltroG, mia, q,
                                 t === turno ? "border-[color:var(--calce)] bg-[color:var(--calce)] text-[color:var(--pece)]" : "border-[color:var(--filo)] bg-[color:var(--fondale)]",
                                 !gioc && "border-dashed")}>
                             <b className="numerone block text-xl">{t}</b>
-                            <small className={cn("mt-1 block text-[9px] font-black uppercase tracking-[0.14em]", t === turno ? "text-[color:var(--pece)]/70" : "text-[color:var(--fumo)]")}>
+                            <small className={cn("mt-1 block text-[9px] font-black uppercase tracking-[0.14em]", t === turno ? "text-[color:color-mix(in_srgb,var(--pece)_70%,transparent)]" : "text-[color:var(--fumo)]")}>
                                 {gioc ? `G${dati.primaGiornataLega + t - 1}` : t === dati.turniGiocati + 1 ? "Prossimo" : "Da giocare"}
                             </small>
                         </button>
@@ -726,14 +726,14 @@ function VistaTabellone({ gir, dati, coppa, setCoppa, sim, setSim, accese, setAc
                 const avv = altro ? nome(altro.id) : !("seed" in altroOrig) && altroOrig.da[0] === "P" ? `chi passa il preliminare ${altroOrig.da.slice(1)}` : null;
                 const tipo = { P: "Preliminare", O: "Ottavo", Q: "Quarto", S: "Semifinale", F: "Finale" }[id[0]];
                 passi.push(
-                    <li key={id} className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-[color:var(--pece)]/85">
+                    <li key={id} className="flex flex-wrap items-baseline gap-x-2 text-[13px] text-[color:color-mix(in_srgb,var(--pece)_85%,transparent)]">
                         <b className="text-white">{tipo} {id.length > 1 ? id.slice(1) : ""}</b>
                         {avv ? `contro ${avv}` : "contro chi esce dall'altra parte"}
-                        <small className="text-[11px] text-[color:var(--pece)]/60">{GIORNATE_TURNO[id[0]]}</small>
+                        <small className="text-[11px] text-[color:color-mix(in_srgb,var(--pece)_60%,transparent)]">{GIORNATE_TURNO[id[0]]}</small>
                     </li>
                 );
                 if (ris?.[id]?.perde.id === mia) {
-                    passi.push(<li key={`${id}-x`} className="text-[13px] text-[color:var(--pece)]/85">Fuori qui nella simulazione</li>);
+                    passi.push(<li key={`${id}-x`} className="text-[13px] text-[color:color-mix(in_srgb,var(--pece)_85%,transparent)]">Fuori qui nella simulazione</li>);
                     break;
                 }
             }

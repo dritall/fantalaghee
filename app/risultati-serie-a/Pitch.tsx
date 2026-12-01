@@ -28,7 +28,7 @@ function PlayerAvatar({
                 className={cn(px, "rounded-full flex items-center justify-center border-2 bg-[color:var(--secca)] shrink-0")}
                 style={style}
             >
-                <span className="text-[13px] font-black text-[color:var(--calce)]/80 tabular-nums">{player.number ?? "–"}</span>
+                <span className="text-[13px] font-black text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] tabular-nums">{player.number ?? "–"}</span>
             </span>
         );
     }
@@ -218,11 +218,11 @@ function TeamPitch({
                             <button
                                 key={p.id || p.name}
                                 onClick={() => onSelect(p)}
-                                className="flex items-center gap-2 px-2 py-1.5 text-left transition-colors hover:bg-[color:var(--calce)]/[0.06]"
+                                className="flex items-center gap-2 px-2 py-1.5 text-left transition-colors hover:bg-[color:color-mix(in_srgb,var(--calce)_6%,transparent)]"
                             >
                                 <PlayerAvatar player={p} accent={accent} size="sm" />
                                 <span className="flex-1 min-w-0">
-                                    <span className="block text-xs font-bold text-[color:var(--calce)]/80 truncate">{p.name}</span>
+                                    <span className="block text-xs font-bold text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)] truncate">{p.name}</span>
                                     <span className="block text-[9px] text-[color:var(--fumo)] truncate">{p.roleLabel}</span>
                                 </span>
                                 <span className="shrink-0 flex items-center gap-1">

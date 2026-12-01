@@ -23,11 +23,11 @@ function ComingSoon({ className }: { className?: string }) {
     return (
         <div
             className={cn(
-                "group relative rounded-[1.75rem] border border-dashed border-[color:var(--filo-alto)] bg-[color:var(--fondale)]/70 backdrop-blur-xl overflow-hidden",
+                "group relative rounded-[1.75rem] border border-dashed border-[color:var(--filo-alto)] bg-[color:color-mix(in_srgb,var(--fondale)_70%,transparent)] backdrop-blur-xl overflow-hidden",
                 className
             )}
         >
-            <span className="absolute inset-0 bg-gradient-to-br from-[color:var(--lario)]/10 via-transparent to-[color:var(--vermiglio)]/10" />
+            <span className="absolute inset-0 bg-gradient-to-br from-[color:color-mix(in_srgb,var(--lario)_10%,transparent)] via-transparent to-[color:color-mix(in_srgb,var(--vermiglio)_10%,transparent)]" />
             <div className="relative h-full flex flex-col items-center justify-center gap-3 text-center px-6 py-16">
                 <span className="relative w-16 h-16 rounded-2xl flex items-center justify-center bg-[color:var(--velo-alto)] border border-[color:var(--filo-alto)]">
                     <Newspaper className="w-7 h-7 text-[color:var(--lario)]" />

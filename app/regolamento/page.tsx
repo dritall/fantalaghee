@@ -113,8 +113,8 @@ function AccordionItem({
                 className={cn(
                     "rounded-2xl overflow-hidden border transition-all duration-300 bg-[color:var(--carta-velo)]",
                     isOpen
-                        ? "border-[color:var(--carta-forte)]/22 shadow-[0_10px_28px_rgba(36,30,26,0.10)]"
-                        : "border-[color:var(--carta-filo)] hover:border-[color:var(--carta-forte)]/22"
+                        ? "border-[color:color-mix(in_srgb,var(--carta-forte)_22%,transparent)] shadow-[0_10px_28px_rgba(36,30,26,0.10)]"
+                        : "border-[color:var(--carta-filo)] hover:border-[color:color-mix(in_srgb,var(--carta-forte)_22%,transparent)]"
                 )}
             >
                 <button
@@ -284,7 +284,7 @@ export default function RegolamentoPage() {
                 >
                     <div className="hidden sm:flex items-center gap-3 mb-3">
                         <span className="text-[10px] font-black uppercase tracking-[0.26em] text-[color:var(--carta-tenue)]">Salta a</span>
-                        <span className="h-px flex-1 bg-[color:var(--carta-forte)]/[0.08]" />
+                        <span className="h-px flex-1 bg-[color:color-mix(in_srgb,var(--carta-forte)_8%,transparent)]" />
                         <button
                             onClick={toggleAll}
                             className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[color:var(--carta-tenue)] hover:text-[color:var(--carta-lario)] transition-colors"
@@ -306,8 +306,8 @@ export default function RegolamentoPage() {
                                             "group shrink-0 inline-flex items-center gap-2 rounded-full border px-3.5 min-h-[38px]",
                                             "text-xs font-bold transition-all active:scale-95",
                                             active === s.id
-                                                ? "text-[color:var(--carta-forte)] bg-[color:var(--carta-forte)]/[0.10] border-[color:var(--carta-forte)]/30"
-                                                : "text-[color:var(--carta-tenue)] bg-[color:var(--carta-velo)] border-[color:var(--carta-filo)] hover:text-[color:var(--carta-forte)] hover:bg-[color:var(--carta-forte)]/[0.07] hover:border-[color:var(--carta-filo)]"
+                                                ? "text-[color:var(--carta-forte)] bg-[color:color-mix(in_srgb,var(--carta-forte)_10%,transparent)] border-[color:color-mix(in_srgb,var(--carta-forte)_30%,transparent)]"
+                                                : "text-[color:var(--carta-tenue)] bg-[color:var(--carta-velo)] border-[color:var(--carta-filo)] hover:text-[color:var(--carta-forte)] hover:bg-[color:color-mix(in_srgb,var(--carta-forte)_7%,transparent)] hover:border-[color:var(--carta-filo)]"
                                         )}
                                         style={active === s.id ? { boxShadow: `0 0 16px ${s.accent}33` } : undefined}
                                     >
@@ -703,7 +703,7 @@ export default function RegolamentoPage() {
                         href={REGOLAMENTO_PDF_URL}
                         download
                         className="group inline-flex items-center gap-2 rounded-full border border-[color:var(--carta-filo)] bg-[color:var(--carta-velo)] px-6 py-3
-                                   text-xs font-black uppercase tracking-[0.16em] text-[color:var(--carta-corpo)] hover:text-[color:var(--carta-forte)] hover:bg-[color:var(--carta-forte)]/[0.08] transition-all"
+                                   text-xs font-black uppercase tracking-[0.16em] text-[color:var(--carta-corpo)] hover:text-[color:var(--carta-forte)] hover:bg-[color:color-mix(in_srgb,var(--carta-forte)_8%,transparent)] transition-all"
                     >
                         <Download className="w-4 h-4 text-[color:var(--carta-lario)] transition-transform duration-300 group-hover:translate-y-0.5" />
                         Scarica la versione PDF

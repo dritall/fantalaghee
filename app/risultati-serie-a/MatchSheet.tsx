@@ -83,7 +83,7 @@ function Timeline({ events, colors }: { events: NormalizedEvent[]; colors: { hom
                         return (
                             <li
                                 key={`${e.minute}-${e.player}-${i}`}
-                                className="flex items-stretch gap-2 rounded-xl border border-[color:var(--filo)] bg-[color:var(--velo)]/35 px-2.5 py-2"
+                                className="flex items-stretch gap-2 rounded-xl border border-[color:var(--filo)] bg-[color:color-mix(in_srgb,var(--velo)_35%,transparent)] px-2.5 py-2"
                                 style={{ borderLeftColor: isHome ? accent : undefined, borderRightColor: !isHome ? accent : undefined, borderLeftWidth: isHome ? 3 : 1, borderRightWidth: !isHome ? 3 : 1 }}
                             >
                                 <span className="w-10 shrink-0 self-center text-center text-[11px] font-black tabular-nums text-[color:var(--fumo)]">
@@ -210,7 +210,7 @@ export function MatchSheet({
     return (
         <Dialog.Root open onOpenChange={(o) => !o && onClose()}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[100] bg-[color:var(--pece)]/90 backdrop-blur-md data-[state=open]:animate-fade-up" />
+                <Dialog.Overlay className="fixed inset-0 z-[100] bg-[color:color-mix(in_srgb,var(--pece)_90%,transparent)] backdrop-blur-md data-[state=open]:animate-fade-up" />
 
                 <Dialog.Content
                     className="fixed z-[101] inset-x-0 bottom-0 md:inset-0 md:m-auto
@@ -326,7 +326,7 @@ export function MatchSheet({
                                 className={cn(
                                     "relative flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full",
                                     "text-[11px] font-black uppercase tracking-[0.12em] transition-colors",
-                                    tab === t.id ? "text-[color:var(--calce)]" : "text-[color:var(--fumo)] hover:text-[color:var(--calce)]/80"
+                                    tab === t.id ? "text-[color:var(--calce)]" : "text-[color:var(--fumo)] hover:text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]"
                                 )}
                             >
                                 {tab === t.id && (
@@ -417,7 +417,7 @@ export function MatchSheet({
                     <Dialog.Close
                         aria-label="Chiudi"
                         className="glass-forte absolute top-4 right-4 w-9 h-9 rounded-full
-                                   flex items-center justify-center text-[color:var(--calce)]/80
+                                   flex items-center justify-center text-[color:color-mix(in_srgb,var(--calce)_80%,transparent)]
                                    hover:text-[color:var(--su-colore)] hover:bg-[color:var(--vermiglio)] transition-colors"
                     >
                         <X className="w-4 h-4" />
