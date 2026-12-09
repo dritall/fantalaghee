@@ -57,7 +57,6 @@ cover:
       - Campione|Sgalacticos
       - Record|115 Il Gigante
       - Cucchiaio|OldLions 40.5
-draft: true
 ---
 # SGALACTICOS FIRMA, IL PORTO SIEDE
 
