@@ -14,24 +14,27 @@ cover:
     Sgalacticos firma dal fondo della classifica. Stoke Azzo molla la testa. In
     coppa resta una sola imbattuta.
   image_prompt: >-
-    Illustrazione unica, tagliata a metà da un taglio netto verticale. I due
-    fondi non si toccano e non condividono il lago. Rettangolo orizzontale, non
-    un quadrato. Metà sinistra, giorno, sponda del lago. In primo piano tre
-    calciatori vecchi e sgangherati, anti-galacticos stile Real Madrid: bianchi
-    ma proprio invecchiati, ginocchia storte, festa stanca, non un trionfo da
-    campioni. Non solo maglie bianche pulite. Sullo sfondo della stessa metà,
-    una sedia da prima in classifica: tre ragazzi, non due, non una donna e un
-    bambino, con la maglia del Porto a strisce verticali blu e bianche, senza
-    alcuna scritta e senza lettere, si siedono. La maglia è la gag, non un
-    brindisi, niente vino, niente bicchieri. Un passo indietro, una melanzana
-    con alloro e un piccolo razzo goliardico lascia la sedia. Mai una maglia
-    dello Stoke City. Nessun altro personaggio a sinistra. Metà destra, notte,
-    un porto diverso, non il lago. Quattro moli uguali e separati. Su ciascuno
-    una coppa piccola, non da finale, e sei luci accese. Solo sul molo più
-    vicino, in alto, gli stessi tre ragazzi con la maglia a strisce verticali
-    blu e bianche, senza scritte, ancora in piedi. Gli altri tre moli senza
-    gente. Niente scritte, niente numeri, niente etichette, niente fumetti,
-    niente giornale, niente folla.
+    Illustrazione unica, taglio netto verticale, rettangolo orizzontale. I due
+    fondi non si toccano. Metà sinistra, giorno, sponda del lago. In primo piano
+    tre calciatori vecchi e sgangherati, bianchi stile Real Madrid ma proprio
+    invecchiati, che hanno appena vinto la giornata: braccia alzate, palla in
+    alto, festa chiara, non un gruppo fermo e stanco. Un gradino sotto di loro,
+    un Vesuvio antropomorfo in maglia, craterino che fuma: è terzo del giorno e
+    si deve vedere. Sullo sfondo della stessa metà, tre ragazzi, non due, non
+    una donna e un bambino, con la maglia del Porto a strisce verticali blu e
+    bianche, senza alcuna scritta e senza lettere, seduti sulla sedia del primo
+    posto. Niente vino, niente brindisi, niente bicchieri. A terra, vicino alla
+    sedia, un alloro caduto: chi c'era prima se n'è andato. Vietato: melanzana,
+    fallo, razzo, maglia dello Stoke City, scritte, numeri, etichette. Metà
+    destra, notte, un altro posto, non il lago e non quattro moli vuoti. In alto
+    i tre ragazzi con le strisce blu e bianche, ancora in piedi, con una coppa
+    piccola, non da finale: sono l'unica squadra imbattuta. In basso lo stesso
+    Vesuvio, ultimo del girone, che fuma e non festeggia. In mezzo i vecchi in
+    bianco: hanno vinto la partita di coppa ma stanno nella metà bassa, non in
+    cima. Intorno palloni fermi e porte chiuse, perché la giornata non ha
+    segnato. Sei luci piccole, senza numeri. Solo questi personaggi: i vecchi in
+    bianco, i tre del Porto, il vulcano. Niente folla, niente cani, niente
+    personaggi extra, niente scritte, niente giornale.
   box1:
     title: "\U0001F3C6 TOP 5 DI GIORNATA"
     rows:
