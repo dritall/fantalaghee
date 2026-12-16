@@ -74,7 +74,6 @@ cover:
       - Campione|Odioalserio
       - Record|115 Il Gigante
       - Cucchiaio|OldLions 40.5
-draft: true
 ---
 Una settimana fa in testa c'era Raga di Oporto. Stoke Azzo gliel'aveva consegnata. Stavolta se la riprende, e non serve un numero da incorniciare: un 77 basta. Non è una prima volta. C'era già stato, dopo la 12 e dopo la 13. È la vetta che cambia padrone un'altra volta.
 
