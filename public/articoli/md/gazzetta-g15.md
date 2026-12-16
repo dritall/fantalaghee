@@ -14,46 +14,43 @@ cover:
     Odioalserio vince la giornata e sale secondo. Raga di Oporto lascia la vetta
     dopo sette giorni. In coppa finisce il turno perfetto.
   image_prompt: >-
-    Fumetto moderno, tratti neri spessi, colori piatti, come le copertine della
-    Gazzetta del Laghèe. Un solo rettangolo tagliato a metà da una riga
-    verticale netta. I due fondi non si toccano: niente lago in comune.
+    Fumetto moderno, tratti neri spessi, colori piatti, come le copertine già
+    uscite della Gazzetta del Laghèe. Un solo rettangolo tagliato a metà da una
+    riga verticale netta. I due fondi non si toccano: niente lago in comune.
 
 
     SINISTRA, giorno, lago, canneti, borgo con campanile, barca, cielo azzurro,
-    un campo con una porta. In primo piano Odioalserio, paesano di Alserio
-    (lago, canneti, borgo vicino Erba) con muso da odio: deve leggere il
-    paesello, non un hater generico. Ha vinto la giornata: braccia alte, festa,
-    si capisce che è lui il vincitore, non un costume fermo. Nessuna scritta
-    sulla maglia. Accanto, più piccoli e senza festeggiare più di lui: SSC
-    Appella, cappella azzurra stile scudetto SSC, sagoma un po' fallica, seconda
-    del giorno; Il Gigante, gigante in campo, testa sopra la traversa, terzo del
-    giorno. Sullo sfondo, piccolo, Stoke Azzo: melanzana-razzo goliardico con
-    l'alloro, mai un kit dello Stoke City, che si riprende una corona. La corona
-    si vede, la sta prendendo. Ha preso la vetta, non ha vinto la giornata. Sul
-    corpo della melanzana non c'è nessuna lettera: niente STOKE, niente AZZO,
-    niente nome.
+    un campo con una porta. In primo piano Odioalserio, come nella copertina
+    della giornata 5: capelli grigi, sopracciglia aggrottate, muso da odio,
+    maglietta bianca con la sola scritta ALSERIO cancellata da un cerchio rosso
+    di divieto, jeans grigi, scarpe nere. Stavolta ha vinto la giornata: braccia
+    alte, festa, si capisce che è lui il vincitore. Non un hater generico.
+    Accanto, più piccoli e senza festeggiare più di lui: SSC Appella, cappella
+    azzurra stile scudetto, sagoma un po' fallica, seconda del giorno; Il
+    Gigante, gigante in campo con la testa sopra la traversa, terzo del giorno,
+    non la scena del piscio. Sullo sfondo, piccolo, Stoke Azzo come nella
+    giornata 12: melanzana viola antropomorfa, ciuffo verde, occhi grandi,
+    corona d'alloro dorata, braccia e gambe, niente vestiti. La corona si vede,
+    la sta prendendo. Ha preso la vetta, non ha vinto la giornata. Sul corpo
+    della melanzana nessuna lettera.
 
 
     DESTRA, notte, banchina di porto, non il lago di sinistra. Sette lampioni
-    tondi (i turni di coppa già giocati). Il posto si legge solo per altezza,
-    senza etichette. In alto, tre ragazzi di Raga di Oporto che vivono al porto,
-    maglia del Porto a strisce verticali blu e bianche: l'identità è la maglia e
-    la banchina, non un brindisi. Non due, non una donna e un bambino, niente
-    nome scritto sulla maglia. Sono ancora imbattuti ma la festa è ferma: hanno
-    pareggiato, il turno perfetto è finito. Non tengono in mano una coppa. In
-    mezzo, più in basso, Bollicine25, flûte antropomorfa con bollicine che
-    esplodono, tiene una coppetta da girone, piccola, perché ha vinto la sua
-    partita, ma sta a metà altezza perché nel girone è basso. In basso, ai piedi
-    della banchina, tra alberi scuri, Atletico Selva, atleta-cervo, senza coppa,
-    senza una vittoria, ultimo. Sul molo, come oggetto e non come trofeo di
-    campione, una sola coppa piccola da girone. Nessuna coppa grande, nessuna
-    coppa da finale, nessun podio da vincitore.
+    tondi. Il posto si legge solo per altezza, senza etichette. In alto, tre
+    ragazzi di Raga di Oporto come nelle copertine precedenti: maglia a strisce
+    verticali blu e bianche, in piedi sulla banchina. Non due, non una donna e
+    un bambino, niente nome sulla maglia, niente brindisi. Festa ferma: hanno
+    pareggiato. Non tengono in mano una coppa. In mezzo, più in basso,
+    Bollicine25, flûte antropomorfa con bollicine, tiene una coppetta piccola da
+    girone. In basso, tra alberi scuri, Atletico Selva, atleta-cervo, senza
+    coppa, ultimo. Sul molo una sola coppa piccola da girone, oggetto, non
+    trofeo di campione. Nessuna coppa grande, nessun podio da vincitore.
 
 
-    Niente scritte, niente numeri, niente «1st», niente etichette, niente parole
-    sul costume della melanzana, niente stemmi o kit di Serie A (salvo le
-    strisce del Porto, che sono la gag). Niente folla, niente personaggi extra,
-    niente giornale nel disegno. A destra non compaiono Odioalserio, SSC
+    Niente altre scritte, niente numeri, niente «1st», niente etichette. L'unica
+    parola ammessa è ALSERIO sulla maglietta bianca, barrata. Niente stemmi o
+    kit di Serie A salvo le strisce del Porto. Niente folla, niente personaggi
+    extra, niente giornale nel disegno. A destra non compaiono Odioalserio, SSC
     Appella, Il Gigante, Stoke Azzo.
   box1:
     title: "\U0001F3C6 TOP 5 DI GIORNATA"
