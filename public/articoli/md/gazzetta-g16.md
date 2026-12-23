@@ -13,37 +13,34 @@ cover:
   sottotitolo: >-
     Penultimo in classifica, già in UEFA. Stoke Azzo resta primo per un punto,
     Raga di Oporto gli è addosso.
-  image_prompt: >
-    Una sola scena, non divisa in due, non un dittico. Un pontile di legno sul
-    lago, una luce di pomeriggio, lo stesso lago e le stesse montagne. Fumetto
-    moderno, inchiostrato pulito, colori piatti. Niente testo, niente lettere,
-    niente numeri, niente etichette, niente fumetti, niente testata.
+  image_prompt: >-
+    Una sola scena, non divisa, non un dittico. Un pontile di legno sul lago,
+    luce di pomeriggio, stesse montagne. Fumetto moderno, inchiostrato pulito,
+    colori piatti. Niente testo, niente lettere, niente numeri, niente
+    etichette, niente fumetti, niente testata.
 
 
-    Personaggi e gag nel terzo sinistro e al centro. Il terzo destro è solo
-    cielo e lago, vuoto: lì andranno i riquadri della pagina.
+    Personaggi nel terzo sinistro e al centro. Il terzo destro è solo cielo e
+    lago, vuoto.
 
 
-    In primo piano, in acqua bassa, basso nell'inquadratura: un leone anziano
-    con la criniera grigia, petto in fuori, che ruggisce. Si deve capire che ha
-    appena vinto la giornata.
+    In primo piano sul pontile, in piedi, non in acqua: un leone anziano con la
+    criniera grigia, petto in fuori, bocca aperta in un ruggito di vittoria. Si
+    deve capire che ha appena vinto. Non è sommerso, non sta affogando, non è
+    arrabbiato da solo.
 
 
-    Sullo stesso pontile, un gradino più in alto: una melanzana viola con la
-    faccia, il gambo verde e una corona d'alloro d'oro, e accanto un razzo da
-    fumetto con una coroncina. Mezzo passo avanti a tre ragazzi giovani con la
-    maglia del Porto a strisce verticali blu e bianche e i pantaloncini blu. I
-    tre gli sono addosso, il distacco è minimo. Non due ragazzi, non una donna,
-    non un bambino. Sulla maglia nessuna scritta. Vietata la maglia dello Stoke
-    City. Vietati stemmi e sponsor di Serie A.
+    Dietro di lui, sullo stesso pontile: tre ragazzi giovani, maglia del Porto a
+    strisce verticali blu e bianche, pantaloncini blu, senza scritte sulla
+    maglia. Gli sono vicini, non festeggiano al posto suo.
 
 
-    Un gradino sotto la melanzana, ancora sul pontile: due spiedini di
-    arrosticini antropomorfi, con il fumo della griglia, che festeggiano. Mai
-    uno solo.
+    Un gradino più basso: due spiedini di arrosticini antropomorfi, fumo di
+    griglia, che festeggiano. Mai uno solo.
 
 
-    Solo questi soggetti. Nessun personaggio extra.
+    Vietati: melanzana, razzo, corona d'alloro, maglia dello Stoke, stemmi,
+    sponsor, personaggi extra. Solo il leone, i tre del Porto e i due spiedini.
   box1:
     title: "\U0001F3C6 TOP 5 DI GIORNATA"
     rows:
