@@ -1,0 +1,95 @@
+---
+title: OLDLIONS HA VINTO DA PENULTIMO
+date: '2026-12-23'
+description: >-
+  OldLions si prende la giornata da trentanovesimo e in coppa è già in UEFA.
+  Stoke Azzo resta primo per un punto.
+author: L'Oracolo del Laghèe
+image: /image/gazzetta/gazzetta-g16.webp
+stagione: '2627'
+cover:
+  giornata: 16
+  titolo_principale: OLDLIONS HA VINTO DA PENULTIMO
+  sottotitolo: >-
+    Penultimo in classifica, già in UEFA. Stoke Azzo resta primo per un punto,
+    Raga di Oporto gli è addosso.
+  image_prompt: >
+    Una sola scena, non divisa in due, non un dittico. Un pontile di legno sul
+    lago, una luce di pomeriggio, lo stesso lago e le stesse montagne. Fumetto
+    moderno, inchiostrato pulito, colori piatti. Niente testo, niente lettere,
+    niente numeri, niente etichette, niente fumetti, niente testata.
+
+
+    Personaggi e gag nel terzo sinistro e al centro. Il terzo destro è solo
+    cielo e lago, vuoto: lì andranno i riquadri della pagina.
+
+
+    In primo piano, in acqua bassa, basso nell'inquadratura: un leone anziano
+    con la criniera grigia, petto in fuori, che ruggisce. Si deve capire che ha
+    appena vinto la giornata.
+
+
+    Sullo stesso pontile, un gradino più in alto: una melanzana viola con la
+    faccia, il gambo verde e una corona d'alloro d'oro, e accanto un razzo da
+    fumetto con una coroncina. Mezzo passo avanti a tre ragazzi giovani con la
+    maglia del Porto a strisce verticali blu e bianche e i pantaloncini blu. I
+    tre gli sono addosso, il distacco è minimo. Non due ragazzi, non una donna,
+    non un bambino. Sulla maglia nessuna scritta. Vietata la maglia dello Stoke
+    City. Vietati stemmi e sponsor di Serie A.
+
+
+    Un gradino sotto la melanzana, ancora sul pontile: due spiedini di
+    arrosticini antropomorfi, con il fumo della griglia, che festeggiano. Mai
+    uno solo.
+
+
+    Solo questi soggetti. Nessun personaggio extra.
+  box1:
+    title: "\U0001F3C6 TOP 5 DI GIORNATA"
+    rows:
+      - 1. OldLions|95.5
+      - 2. Raga di Oporto|92.5
+      - 3. Arrosticini FC|91.5
+      - 4. Enfola|89.5
+      - 5. Caniggia Vola|89
+  box2:
+    title: "\U0001F4CA CLASSIFICA GENERALE"
+    rows:
+      - 1. Stoke Azzo|1283
+      - 2. Raga di Oporto|1282
+      - 3. Odioalserio|1278
+      - 4. StarsGravellona|1272
+      - 5. Rdds|1260
+  box3:
+    title: "\U0001F4CC I VERDETTI"
+    rows:
+      - Campione|OldLions
+      - Record|115 Il Gigante
+      - Cucchiaio|OldLions 40.5
+draft: true
+---
+## Non erano in programma
+
+OldLions chiude a 95,5 e non sale di un posto. Penultimo prima, penultimo adesso. Arrosticini FC è terzo nel turno e in classifica guadagna tre posizioni, fino al decimo.
+
+## Primo per il filo
+
+Stoke Azzo non molla la vetta. Raga di Oporto era terzo e ora è secondo, a un punto. Odioalserio cede il secondo posto e scende terzo. StarsGravellona resta quarta, più staccata.
+
+## Le porte si sono chiuse
+
+Manca un turno, ma non è più tutto aperto. Quattordici squadre sono già in Super Lega anche se perdono. Dodici sono già in UEFA e non possono più salire.
+
+Nel girone di Raga di Oporto, Super Lega già fatta per Raga di Oporto, StarsGravellona e Arrognati. Già in UEFA: Fantamagica, Gli 883, Arrivo ultimo si, The Porks.
+
+Nel girone di Odioalserio: SSC Appella, Odioalserio e SkibidiBoppy. Già in UEFA: Steven Bradbury, Serie b, Atletico Vesuvio.
+
+Nel girone di Stoke Azzo: Stoke Azzo, Arrosticini FC, Enfola e LeBombarde. Già in UEFA: Bollicine25, Bayern Nargen, OldLions, Atletico Selva. Chi ha vinto la giornata, in coppa, è già dall'altra parte.
+
+Nell'ultimo girone: Mojito Fc, Rdds, WLF e Brianza Boys. Già in UEFA solo Robertinho. Gli altri se li giocano ancora.
+
+## 🔮 L'Oracolo del Laghèe
+
+- Un punto è quello che separa Stoke Azzo da Raga di Oporto. Non è una fuga.
+- OldLions ha firmato il turno dal posto da cui la Super Lega non si raggiunge più.
+- L'ultimo giro di coppa non riapre le porte già chiuse.
