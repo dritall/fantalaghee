@@ -84,8 +84,15 @@ Nel girone di Stoke Azzo: Stoke Azzo, Arrosticini FC, Enfola e LeBombarde. Già 
 
 Nell'ultimo girone: Mojito Fc, Rdds, WLF e Brianza Boys. Già in UEFA solo Robertinho. Gli altri se li giocano ancora.
 
+### L'ultima del 2026
+
+La Gazzetta chiude qui l'anno. Dalla redazione e dagli admin: buon Natale e buone feste a tutte e quaranta. Il punto di Stoke Azzo può aspettare il panettone. Le coppe anche. OldLions il ruggito l'ha già dato.
+
+A tavola non si litiga sul quinto posto. Si litiga a gennaio, quando il foglio riapre e quel punto torna a fare rumore.
+
 ## 🔮 L'Oracolo del Laghèe
 
 - Un punto è quello che separa Stoke Azzo da Raga di Oporto. Non è una fuga.
 - OldLions ha firmato il turno dal posto da cui la Super Lega non si raggiunge più.
 - L'ultimo giro di coppa non riapre le porte già chiuse.
+- A Natale il Laghèe non gioca. A gennaio quel punto è ancora lì.
