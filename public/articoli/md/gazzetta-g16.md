@@ -1,6 +1,6 @@
 ---
 title: OLDLIONS HA VINTO DA PENULTIMO
-date: '2026-12-23'
+date: '2026-12-24'
 description: >-
   OldLions si prende la giornata da trentanovesimo e in coppa è già in UEFA.
   Stoke Azzo resta primo per un punto.
@@ -63,7 +63,6 @@ cover:
       - Campione|OldLions
       - Record|115 Il Gigante
       - Cucchiaio|OldLions 40.5
-draft: true
 ---
 ## Non erano in programma
 
